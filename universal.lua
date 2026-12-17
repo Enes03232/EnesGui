@@ -28,6 +28,16 @@ local SCRIPTS = {
 		Settings = "Aimbot",
 		Script = [[loadstring(game:HttpGet("https://raw.githubusercontent.com/Enes03232/EnesHub/main/ENES%20HUB%20-%20Aimbot.lua"))()]],
 	},
+	{
+		Name = "Görünmezlik",
+		Description = "Diğer oyuncular seni göremez. Tuşla ya da ekrandaki butonla aç / kapat.",
+		Image = "",
+		Icon = "👻",
+		Colors = { Color3.fromRGB(246, 246, 250), Color3.fromRGB(176, 178, 190) },
+		Once = true,
+		Settings = "Invisible",
+		Script = [[loadstring(game:HttpGet("https://raw.githubusercontent.com/Enes03232/EnesHub/main/ENES%20HUB%20-%20invisible.lua"))()]],
+	},
 }
 
 ------------------------------------------------------------------------
@@ -57,6 +67,10 @@ local DEFAULTS = {
 		TargetPart = "Head",
 		TeamFilter = false,
 		Teams = {},
+	},
+	Invisible = {
+		Enabled = false,
+		Key = "G",
 	},
 }
 
@@ -93,6 +107,10 @@ local LAYOUT = {
 		{ "parts", "TargetPart", "Hedef Bölgesi", "Nişanın kilitleneceği vücut bölgesi." },
 		{ "switch", "TeamFilter", "Takım Filtresi", "Sadece seçili takımlardaki oyuncuları hedefler." },
 		{ "teams", "Teams", "Hedef Takımlar" },
+	},
+	Invisible = {
+		Title = "Görünmezlik Ayarları",
+		{ "key", "Key", "Görünmezlik Tuşu", "Bu tuşla görünmezlik açılıp kapanır." },
 	},
 }
 
