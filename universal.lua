@@ -58,7 +58,8 @@ local DEFAULTS = {
 		Distance = false,
 		TeamFilter = false,
 		Teams = {}, -- [takım adı] = true
-		Theme = "Klasik", -- highlight teması
+		ThemeOn = false, -- ESP Teması açık mı
+		Theme = "Okyanus", -- seçili skin
 	},
 	Aimbot = {
 		Enabled = false,
@@ -91,7 +92,8 @@ local LAYOUT = {
 		{ "switch", "Enabled", "ESP", "Tüm ESP sistemini açar veya kapatır." },
 		{ "key", "Key", "ESP Tuşu", "Bu tuşla ESP açılıp kapanır." },
 		{ "slider", "Visibility", "Görünürlük", "Highlight ve çizgilerin ne kadar belirgin olacağı.", 0, 100, "%" },
-		{ "themes", "Theme", "ESP Teması", "Karakterlerin içindeki highlight canlı renklerle hareket eder." },
+		{ "switch", "ThemeOn", "ESP Teması", "Açınca oyunculara desenli, hareketli skinler giydirilir." },
+		{ "themes", "Theme", "Skinler", "Görünen oyuncuda desen, duvar arkasında tema rengi.", Show = "ThemeOn" },
 		{ "slider", "MaxRange", "Görüntüleme Mesafesi", "Sadece bu mesafe içindeki oyuncuları gösterir.", 50, 2000, " stud", "Sınırsız" },
 		{ "switch", "Snapline", "Snapline", "Ekranın alt ortasından oyuncuya çizgi çizer." },
 		{ "switch", "TeamColorSnapline", "Takım Rengi Snapline", "Çizgi rengini oyuncunun takım rengi yapar." },
@@ -117,25 +119,274 @@ local LAYOUT = {
 	},
 }
 
--- ESP temaları: { ad, önizleme renkleri, yazı koyu mu }
--- (asıl hareketli renkler TeamESP scriptinde, isimler aynı olmalı)
 local rgb = Color3.fromRGB
-local ESP_THEMES = {
-	{ "Klasik", { rgb(255, 95, 95), rgb(95, 150, 255), rgb(95, 220, 135) } },
-	{ "Okyanus", { rgb(0, 55, 150), rgb(0, 140, 200), rgb(60, 215, 255) } },
-	{ "Lav", { rgb(110, 8, 0), rgb(255, 60, 0), rgb(255, 160, 20) } },
-	{ "Galaksi", { rgb(55, 20, 140), rgb(18, 22, 85), rgb(160, 45, 200), rgb(235, 90, 190) } },
-	{ "Gökkuşağı", { rgb(255, 70, 70), rgb(255, 200, 50), rgb(70, 220, 110), rgb(70, 150, 255), rgb(190, 80, 255) } },
-	{ "Neon", { rgb(0, 255, 240), rgb(255, 0, 200) } },
-	{ "Altın", { rgb(205, 145, 20), rgb(255, 215, 90), rgb(255, 248, 215) }, true },
-	{ "Buz", { rgb(120, 200, 255), rgb(230, 248, 255), rgb(160, 230, 255) }, true },
-	{ "Zehir", { rgb(20, 110, 20), rgb(130, 255, 40), rgb(200, 255, 60) } },
-	{ "Kan Ayı", { rgb(60, 0, 0), rgb(255, 25, 25), rgb(85, 0, 0) } },
-	{ "Hayalet", { rgb(235, 235, 255), rgb(185, 195, 255), rgb(250, 250, 255) }, true },
-	{ "Kuzey Işıkları", { rgb(30, 255, 150), rgb(0, 200, 210), rgb(120, 90, 255), rgb(220, 90, 255) } },
-	{ "Sakura", { rgb(255, 170, 200), rgb(255, 225, 235), rgb(255, 120, 170) }, true },
-	{ "Gün Batımı", { rgb(255, 95, 60), rgb(255, 160, 70), rgb(230, 70, 140), rgb(120, 60, 180) } },
+-- === SKIN KÜTÜPHANESİ (TeamESP scripti ile Universal.lua'da birebir aynı) ===
+-- Base: arka plan renkleri (döner), Stripes: çizgi katmanları, Spots: benekler
+-- Solid = true olanlar desensiz, sadece highlight rengiyle çalışır.
+local SKINS = {
+	{ Name = "Klasik", Solid = true, Base = { rgb(255, 95, 95), rgb(95, 150, 255), rgb(95, 220, 135) } },
+	{ Name = "Neon", Solid = true, Base = { rgb(0, 255, 240), rgb(255, 0, 200) }, Spin = 90 },
+	{ Name = "Altın", Solid = true, Base = { rgb(205, 145, 20), rgb(255, 215, 90), rgb(255, 248, 215) } },
+	{ Name = "Kan Ayı", Solid = true, Base = { rgb(60, 0, 0), rgb(255, 25, 25), rgb(85, 0, 0) } },
+	{ Name = "Hayalet", Solid = true, Base = { rgb(235, 235, 255), rgb(185, 195, 255), rgb(250, 250, 255) } },
+	{
+		Name = "Okyanus",
+		Base = { rgb(0, 45, 130), rgb(0, 130, 195), rgb(50, 205, 250) },
+		Stripes = { { Color = rgb(210, 245, 255), Count = 4, Angle = 12, Soft = true, Alpha = 0.55, Sway = 0.18 } },
+		Spots = { Colors = { rgb(225, 250, 255) }, Count = 4, Size = { 0.08, 0.16 }, Alpha = 0.55, Ring = rgb(255, 255, 255), RingSize = 1.5, Move = "rise" },
+		Edge = rgb(210, 245, 255),
+	},
+	{
+		Name = "Lav",
+		Base = { rgb(45, 0, 0), rgb(110, 12, 0) },
+		Stripes = { { Color = rgb(255, 110, 0), Count = 3, Angle = 60, Width = 0.18, Alpha = 0.25, Sway = 0.1 } },
+		Spots = { Colors = { rgb(255, 90, 0), rgb(255, 180, 30) }, Count = 5, Size = { 0.2, 0.4 }, Move = "pulse" },
+		Wall = rgb(255, 70, 0),
+		Edge = rgb(255, 210, 80),
+	},
+	{
+		Name = "Galaksi",
+		Base = { rgb(15, 8, 50), rgb(65, 20, 135), rgb(150, 40, 190), rgb(25, 20, 90) },
+		Spots = { Colors = { rgb(255, 255, 255), rgb(200, 220, 255) }, Count = 6, Size = { 0.04, 0.09 }, Move = "twinkle" },
+		Edge = rgb(220, 200, 255),
+	},
+	{
+		Name = "Leopar",
+		Base = { rgb(225, 160, 60), rgb(245, 200, 115) },
+		Spots = { Colors = { rgb(165, 105, 35) }, Count = 5, Size = { 0.18, 0.28 }, Ring = rgb(35, 20, 8), RingSize = 3, Move = "none" },
+		Wall = rgb(230, 165, 60),
+		Edge = rgb(60, 35, 10),
+	},
+	{
+		Name = "Dalmaçyalı",
+		Base = { rgb(250, 250, 250) },
+		Spots = { Colors = { rgb(20, 20, 22) }, Count = 5, Size = { 0.12, 0.26 }, Move = "none" },
+		Wall = rgb(240, 240, 240),
+		Edge = rgb(20, 20, 22),
+	},
+	{
+		Name = "Zebra",
+		Base = { rgb(250, 250, 250) },
+		Stripes = { { Color = rgb(15, 15, 18), Count = 4, Angle = 70, Width = 0.45, Sway = 0.05 } },
+		Wall = rgb(235, 235, 235),
+		Edge = rgb(15, 15, 18),
+	},
+	{
+		Name = "Kaplan",
+		Base = { rgb(255, 130, 20), rgb(255, 170, 60) },
+		Stripes = { { Color = rgb(20, 10, 5), Count = 4, Angle = 80, Width = 0.3, Sway = 0.05 } },
+		Wall = rgb(255, 140, 30),
+		Edge = rgb(30, 15, 5),
+	},
+	{
+		Name = "Kamuflaj",
+		Base = { rgb(85, 105, 50) },
+		Spots = { Colors = { rgb(55, 70, 32), rgb(140, 128, 88), rgb(38, 42, 28) }, Count = 6, Size = { 0.25, 0.45 }, Move = "none" },
+		Wall = rgb(90, 110, 55),
+		Edge = rgb(160, 150, 100),
+	},
+	{
+		Name = "Puantiyeli",
+		Base = { rgb(255, 115, 165), rgb(255, 160, 200) },
+		Spots = { Colors = { rgb(255, 255, 255) }, Count = 5, Size = { 0.12, 0.16 } },
+		Edge = rgb(255, 255, 255),
+	},
+	{
+		Name = "Ekose",
+		Base = { rgb(185, 25, 35) },
+		Stripes = {
+			{ Color = rgb(40, 0, 5), Count = 3, Angle = 0, Width = 0.35, Alpha = 0.4 },
+			{ Color = rgb(40, 0, 5), Count = 3, Angle = 90, Width = 0.35, Alpha = 0.4 },
+			{ Color = rgb(255, 230, 150), Count = 3, Angle = 0, Width = 0.08, Alpha = 0.3 },
+		},
+		Wall = rgb(185, 25, 35),
+		Edge = rgb(255, 230, 150),
+	},
+	{
+		Name = "Matrix",
+		Base = { rgb(0, 12, 2) },
+		Stripes = { { Color = rgb(0, 255, 70), Count = 4, Angle = 0, Width = 0.12, Alpha = 0.45 } },
+		Spots = { Colors = { rgb(120, 255, 140), rgb(0, 200, 50) }, Count = 6, Size = { 0.05, 0.09 }, Shape = "square", Move = "fall" },
+		Wall = rgb(0, 200, 60),
+		Edge = rgb(0, 255, 70),
+	},
+	{
+		Name = "Buz",
+		Base = { rgb(140, 210, 255), rgb(230, 248, 255) },
+		Spots = { Colors = { rgb(255, 255, 255) }, Count = 4, Size = { 0.15, 0.28 }, Alpha = 0.35, Shape = "diamond", Move = "twinkle" },
+		Edge = rgb(255, 255, 255),
+	},
+	{
+		Name = "Zehir",
+		Base = { rgb(15, 90, 15), rgb(85, 195, 30) },
+		Spots = { Colors = { rgb(180, 255, 80) }, Count = 5, Size = { 0.08, 0.18 }, Alpha = 0.4, Ring = rgb(220, 255, 140), RingSize = 1.5, Move = "rise" },
+		Edge = rgb(200, 255, 60),
+	},
+	{
+		Name = "Kuzey Işıkları",
+		Base = { rgb(8, 18, 40), rgb(18, 38, 70) },
+		Stripes = {
+			{ Color = rgb(40, 255, 160), Count = 2, Angle = -20, Soft = true, Alpha = 0.35, Sway = 0.2, Speed = 0.6 },
+			{ Color = rgb(180, 90, 255), Count = 2, Angle = 25, Soft = true, Alpha = 0.45, Sway = 0.2, Speed = 0.5 },
+		},
+		Wall = rgb(40, 230, 170),
+		Edge = rgb(170, 255, 220),
+	},
+	{
+		Name = "Gökkuşağı",
+		Base = { rgb(255, 70, 70), rgb(255, 200, 50), rgb(70, 220, 110), rgb(70, 150, 255), rgb(190, 80, 255) },
+		Spin = 90,
+		Edge = rgb(255, 255, 255),
+	},
+	{
+		Name = "Sakura",
+		Base = { rgb(255, 185, 210), rgb(255, 225, 235) },
+		Spots = { Colors = { rgb(255, 255, 255), rgb(255, 130, 175) }, Count = 5, Size = { 0.07, 0.12 }, Move = "fall" },
+		Edge = rgb(255, 120, 170),
+	},
+	{
+		Name = "Gün Batımı",
+		Base = { rgb(255, 95, 60), rgb(255, 160, 70), rgb(230, 70, 140), rgb(120, 60, 180) },
+		Spots = { Colors = { rgb(255, 225, 130) }, Count = 1, Size = { 0.45, 0.55 }, Alpha = 0.35, Move = "pulse" },
+		Edge = rgb(255, 215, 150),
+	},
 }
+local SKIN_BY_NAME = {}
+for _, sk in ipairs(SKINS) do
+	SKIN_BY_NAME[sk.Name] = sk
+end
+
+-- Bir yüzeye (Frame / SurfaceGui) skin çizer; döndürdüğü fonksiyon animasyonu yürütür
+-- lite = küçük parçalar için sadece arka plan (performans)
+local function buildSkin(parent, spec, seed, z, lite)
+	z = z or 1
+	local rnd = Random.new(seed)
+	local anims = {}
+	local root = Instance.new("Frame")
+	root.Name = "Skin"
+	root.Size = UDim2.fromScale(1, 1)
+	root.BorderSizePixel = 0
+	root.ClipsDescendants = true
+	root.ZIndex = z
+	root.BackgroundColor3 = Color3.new(1, 1, 1)
+	local base = spec.Base
+	if #base > 1 then
+		local keys = {}
+		for i, c in ipairs(base) do
+			keys[i] = ColorSequenceKeypoint.new((i - 1) / #base, c)
+		end
+		keys[#keys + 1] = ColorSequenceKeypoint.new(1, base[1])
+		local g = Instance.new("UIGradient")
+		g.Color = ColorSequence.new(keys)
+		local r0, spin = rnd:NextNumber(0, 360), spec.Spin or 22
+		g.Rotation = r0
+		g.Parent = root
+		table.insert(anims, function(t)
+			g.Rotation = (r0 + t * spin) % 360
+		end)
+	else
+		root.BackgroundColor3 = base[1]
+	end
+	if not lite then
+		for _, st in ipairs(spec.Stripes or {}) do
+			local f = Instance.new("Frame")
+			f.AnchorPoint = Vector2.new(0.5, 0.5)
+			f.Position = UDim2.fromScale(0.5, 0.5)
+			f.Size = UDim2.fromScale(1.6, 1.6)
+			f.BorderSizePixel = 0
+			f.BackgroundColor3 = st.Color
+			f.BackgroundTransparency = st.Alpha or 0
+			f.ZIndex = z + 1
+			f.Parent = root
+			local n = math.min(st.Count or 3, st.Soft and 6 or 4)
+			local h = (st.Width or 0.45) / (2 * n)
+			local kp = { NumberSequenceKeypoint.new(0, 1) }
+			for i = 0, n - 1 do
+				local c = (i + 0.5) / n
+				if st.Soft then
+					table.insert(kp, NumberSequenceKeypoint.new(c - h, 1))
+					table.insert(kp, NumberSequenceKeypoint.new(c, 0))
+					table.insert(kp, NumberSequenceKeypoint.new(c + h, 1))
+				else
+					table.insert(kp, NumberSequenceKeypoint.new(c - h, 1))
+					table.insert(kp, NumberSequenceKeypoint.new(c - h + 0.003, 0))
+					table.insert(kp, NumberSequenceKeypoint.new(c + h - 0.003, 0))
+					table.insert(kp, NumberSequenceKeypoint.new(c + h, 1))
+				end
+			end
+			table.insert(kp, NumberSequenceKeypoint.new(1, 1))
+			local g = Instance.new("UIGradient")
+			g.Rotation = st.Angle or 0
+			g.Transparency = NumberSequence.new(kp)
+			g.Parent = f
+			if st.Sway then
+				local sp, ph = st.Speed or 0.8, rnd:NextNumber(0, 6.28)
+				table.insert(anims, function(t)
+					f.Position = UDim2.fromScale(0.5 + math.sin(t * sp + ph) * st.Sway, 0.5 + math.cos(t * sp * 0.7 + ph) * st.Sway * 0.5)
+				end)
+			end
+		end
+		local sp = spec.Spots
+		if sp then
+			for _ = 1, sp.Count do
+				local s = Instance.new("Frame")
+				local size = rnd:NextNumber(sp.Size[1], sp.Size[2])
+				local x, y = rnd:NextNumber(0.12, 0.88), rnd:NextNumber(0.08, 0.92)
+				local a0 = sp.Alpha or 0
+				s.AnchorPoint = Vector2.new(0.5, 0.5)
+				s.Position = UDim2.fromScale(x, y)
+				s.Size = UDim2.fromScale(size, size)
+				s.BorderSizePixel = 0
+				s.BackgroundColor3 = sp.Colors[rnd:NextInteger(1, #sp.Colors)]
+				s.BackgroundTransparency = a0
+				s.ZIndex = z + 2
+				s.Parent = root
+				Instance.new("UIAspectRatioConstraint").Parent = s
+				if sp.Shape == "diamond" then
+					s.Rotation = 45
+				elseif sp.Shape ~= "square" then
+					local c = Instance.new("UICorner")
+					c.CornerRadius = UDim.new(1, 0)
+					c.Parent = s
+				end
+				if sp.Ring then
+					local k = Instance.new("UIStroke")
+					k.Color = sp.Ring
+					k.Thickness = sp.RingSize or 3
+					k.Parent = s
+				end
+				local ph = rnd:NextNumber(0, 6.28)
+				if sp.Move == "rise" or sp.Move == "fall" then
+					local spd = rnd:NextNumber(0.08, 0.18) * (sp.Move == "rise" and -1 or 1)
+					table.insert(anims, function(t)
+						s.Position = UDim2.fromScale(x + math.sin(t + ph) * 0.05, (y + t * spd) % 1.2 - 0.1)
+					end)
+				elseif sp.Move == "twinkle" then
+					table.insert(anims, function(t)
+						s.BackgroundTransparency = a0 + (1 - a0) * (math.sin(t * 3 + ph) * 0.5 + 0.5) ^ 2
+					end)
+				elseif sp.Move == "pulse" then
+					table.insert(anims, function(t)
+						local k = math.sin(t * 2 + ph) * 0.5 + 0.5
+						s.Size = UDim2.fromScale(size * (0.8 + 0.35 * k), size * (0.8 + 0.35 * k))
+						s.BackgroundTransparency = a0 + 0.35 * (1 - k)
+					end)
+				elseif sp.Move ~= "none" then
+					table.insert(anims, function(t)
+						s.Position = UDim2.fromScale(x + math.sin(t * 0.8 + ph) * 0.03, y + math.cos(t * 0.6 + ph) * 0.03)
+					end)
+				end
+			end
+		end
+	end
+	root.Parent = parent
+	return root, function(t)
+		for _, fn in ipairs(anims) do
+			fn(t)
+		end
+	end
+end
+-- === SKIN KÜTÜPHANESİ SONU ===
 
 local SAVE_FILE = "EnesHUB/UniversalAyarlar.json"
 
@@ -640,14 +891,22 @@ return function(hub, page)
 		paint()
 	end
 
-	-- Tema seçici: her kutucukta temanın renkleri canlı akar
+	-- Skin seçici: "ESP Teması" açılınca aşağı doğru açılır, kutucuklarda desen canlı oynar
 	function builders.themes(s, item, order)
-		local COLS, CELL, GAP = 3, 54, 8
-		local rows = math.ceil(#ESP_THEMES / COLS)
-		local f = row(order, 66 + rows * (CELL + GAP), item[3], item[4])
+		local COLS, CELL, GAP = 3, 58, 8
+		local rows = math.ceil(#SKINS / COLS)
+		local fullH = 70 + rows * (CELL + GAP)
+		local f = row(order, fullH, item[3], item[4])
+		f.ClipsDescendants = true
+		local desc
+		for _, c in ipairs(f:GetChildren()) do
+			if c:IsA("TextLabel") and c.Text == item[4] then
+				desc = c
+			end
+		end
 		local grid = new("Frame", {
 			Parent = f,
-			Position = UDim2.fromOffset(14, 62),
+			Position = UDim2.fromOffset(14, 66),
 			Size = UDim2.new(1, -28, 0, rows * (CELL + GAP)),
 			BackgroundTransparency = 1,
 			ZIndex = Z + 2,
@@ -658,7 +917,7 @@ return function(hub, page)
 				SortOrder = Enum.SortOrder.LayoutOrder,
 			}),
 		})
-		local tiles = {}
+		local tiles, anims = {}, {}
 		local function paint()
 			for name, t in pairs(tiles) do
 				local on = s[item[2]] == name
@@ -670,41 +929,39 @@ return function(hub, page)
 				t.Check.Visible = on
 			end
 		end
-		for i, th in ipairs(ESP_THEMES) do
-			local keys = {}
-			for n, c in ipairs(th[2]) do
-				keys[n] = ColorSequenceKeypoint.new((n - 1) / #th[2], c)
-			end
-			keys[#keys + 1] = ColorSequenceKeypoint.new(1, th[2][1]) -- başa sarsın
+		for i, sk in ipairs(SKINS) do
 			local b = new("TextButton", {
 				Parent = grid,
 				LayoutOrder = i,
-				BackgroundColor3 = WHITE,
-				BackgroundTransparency = 0,
+				BackgroundTransparency = 1,
 				AutoButtonColor = false,
 				Text = "",
 				ZIndex = Z + 3,
-			}, { corner(14) })
-			local grad = new("UIGradient", { Parent = b, Color = ColorSequence.new(keys) })
+			})
+			local skin, anim = buildSkin(b, sk, i * 13, Z + 3)
+			corner(14).Parent = skin
+			table.insert(anims, anim)
 			local st = new("UIStroke", {
-				Parent = b,
+				Parent = skin,
 				Color = WHITE,
 				Thickness = 1.2,
 				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 			})
-			label({
+			-- İsim: her desende okunsun diye koyu yarı saydam kapsül
+			new("TextLabel", {
 				Parent = b,
 				AnchorPoint = Vector2.new(0.5, 1),
-				Position = UDim2.new(0.5, 0, 1, -6),
-				Size = UDim2.new(1, -8, 0, 16),
-				Text = th[1],
-				TextSize = 12,
+				Position = UDim2.new(0.5, 0, 1, -5),
+				Size = UDim2.new(1, -10, 0, 17),
+				BackgroundColor3 = BLACK,
+				BackgroundTransparency = 0.45,
+				Text = sk.Name,
+				TextSize = 11,
 				Font = THEME.FontBold,
-				TextColor3 = th[3] and THEME.Text or WHITE,
-				TextStrokeTransparency = th[3] and 1 or 0.75,
-				TextXAlignment = Enum.TextXAlignment.Center,
-				ZIndex = Z + 4,
-			})
+				TextColor3 = WHITE,
+				TextTruncate = Enum.TextTruncate.AtEnd,
+				ZIndex = Z + 7,
+			}, { round() })
 			-- Seçili işareti: koyu yuvarlak içinde beyaz tik
 			local check = new("Frame", {
 				Parent = b,
@@ -713,29 +970,64 @@ return function(hub, page)
 				Size = UDim2.fromOffset(16, 16),
 				BackgroundColor3 = THEME.Text,
 				Visible = false,
-				ZIndex = Z + 4,
+				ZIndex = Z + 7,
 			}, { round() })
 			local lines = checkMark(check):GetChildren()
 			lines[1].Size = UDim2.fromOffset(5, 2)
 			lines[1].Position = UDim2.new(0.5, -3, 0.5, 1)
 			lines[2].Size = UDim2.fromOffset(8, 2)
 			lines[2].Position = UDim2.new(0.5, 1.5, 0.5, -0.5)
-			tiles[th[1]] = { Stroke = st, Check = check }
+			for _, l in ipairs(check:GetDescendants()) do
+				if l:IsA("GuiObject") then
+					l.ZIndex = Z + 8
+				end
+			end
+			tiles[sk.Name] = { Stroke = st, Check = check }
 			b.MouseButton1Click:Connect(function()
-				s[item[2]] = th[1]
+				s[item[2]] = sk.Name
 				paint()
 				save()
 			end)
-			-- Canlı önizleme: renkler kutucuk içinde akar
-			table.insert(live, function()
-				local t = os.clock()
-				grad.Rotation = (t * 25 + i * 37) % 360
-				grad.Offset = Vector2.new(math.sin(t * 0.9 + i) * 0.35, 0)
-			end)
 		end
 		paint()
-	end
 
+		-- "ESP Teması" kapalıyken gizli; açılınca yumuşakça aşağı açılır
+		local shown = s[item.Show] == true
+		f.Visible = shown
+		f.Size = UDim2.new(1, 0, 0, shown and fullH or 0)
+		local token = 0
+		table.insert(live, function()
+			local want = s[item.Show] == true
+			if want ~= shown then
+				shown = want
+				token = token + 1
+				local my = token
+				if want then
+					f.Visible = true
+					tween(f, 0.35, { Size = UDim2.new(1, 0, 0, fullH) })
+				else
+					tween(f, 0.25, { Size = UDim2.new(1, 0, 0, 0) })
+					task.delay(0.26, function()
+						if token == my then
+							f.Visible = false
+						end
+					end)
+				end
+			end
+			if shown then
+				local t = os.clock()
+				for _, a in ipairs(anims) do
+					a(t)
+				end
+				-- Eski ESP scripti açıksa skinleri göstermez: uyar
+				local old = env.EnesHubStop and env.EnesHubStop["Team ESP"] and env.EnesHubESPVersion ~= 3
+				if desc then
+					desc.Text = old and "Eski ESP açık: Execute > Yeniden çalıştır ile güncelle." or item[4]
+					desc.TextColor3 = old and THEME.Orange or THEME.SubText
+				end
+			end
+		end)
+	end
 	function builders.teams(s, item, order, group)
 		local teams = TeamsService:GetTeams()
 		local f = row(order, 0, item[3])
