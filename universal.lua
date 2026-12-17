@@ -40,8 +40,8 @@ local DEFAULTS = {
 	ESP = {
 		Enabled = false,
 		Key = "Z",
-		Visibility = 55, -- %
-		MaxRange = 500, -- stud
+		Visibility = 50, -- % (50 = eski görünüm)
+		MaxRange = 2000, -- stud (2000 = sınırsız)
 		Snapline = false,
 		TeamColorSnapline = true,
 		Name = false,
@@ -53,7 +53,7 @@ local DEFAULTS = {
 		Enabled = false,
 		Key = "X",
 		LockKey = "MouseButton2",
-		LockDistance = 300, -- stud
+		LockDistance = 1000, -- stud (1000 = sınırsız)
 		TargetPart = "Head",
 		TeamFilter = false,
 		Teams = {},
@@ -76,7 +76,7 @@ local LAYOUT = {
 		{ "switch", "Enabled", "ESP", "Tüm ESP sistemini açar veya kapatır." },
 		{ "key", "Key", "ESP Tuşu", "Bu tuşla ESP açılıp kapanır." },
 		{ "slider", "Visibility", "Görünürlük", "Highlight ve çizgilerin ne kadar belirgin olacağı.", 0, 100, "%" },
-		{ "slider", "MaxRange", "Görüntüleme Mesafesi", "Sadece bu mesafe içindeki oyuncuları gösterir.", 50, 2000, " stud" },
+		{ "slider", "MaxRange", "Görüntüleme Mesafesi", "Sadece bu mesafe içindeki oyuncuları gösterir.", 50, 2000, " stud", "Sınırsız" },
 		{ "switch", "Snapline", "Snapline", "Ekranın alt ortasından oyuncuya çizgi çizer." },
 		{ "switch", "TeamColorSnapline", "Takım Rengi Snapline", "Çizgi rengini oyuncunun takım rengi yapar." },
 		{ "switch", "Name", "İsim ESP", "Oyuncunun ismini üzerinde gösterir." },
@@ -89,14 +89,14 @@ local LAYOUT = {
 		{ "switch", "Enabled", "Aimbot", "Oyuncu hedefleme sistemini açar veya kapatır." },
 		{ "key", "Key", "Aimbot Tuşu", "Bu tuşla aimbot açılıp kapanır." },
 		{ "key", "LockKey", "Kilitlenme Tuşu", "Basılı tutunca hedefe kilitlenir.", true },
-		{ "slider", "LockDistance", "Kilitlenme Mesafesi", "Aimbot'un en fazla hedefleyeceği mesafe.", 0, 1000, " stud" },
+		{ "slider", "LockDistance", "Kilitlenme Mesafesi", "Aimbot'un en fazla hedefleyeceği mesafe.", 0, 1000, " stud", "Sınırsız" },
 		{ "parts", "TargetPart", "Hedef Bölgesi", "Nişanın kilitleneceği vücut bölgesi." },
 		{ "switch", "TeamFilter", "Takım Filtresi", "Sadece seçili takımlardaki oyuncuları hedefler." },
 		{ "teams", "Teams", "Hedef Takımlar" },
 	},
 }
 
-local SAVE_FILE = "EnesHUB/Ayarlar.json"
+local SAVE_FILE = "EnesHUB/UniversalAyarlar.json"
 
 return function(hub, page)
 	local new, label, corner, round, stroke = hub.new, hub.label, hub.corner, hub.round, hub.stroke
@@ -111,6 +111,19 @@ return function(hub, page)
 	local env = (getgenv and getgenv()) or _G
 	env.EnesHubSettings = env.EnesHubSettings or {}
 	local settings = env.EnesHubSettings
+	-- Önceki sürümün bu oyunda kalan değerleri: yeni varsayılanlara dön
+	-- (tablo silinmez, açık scriptler aynı tabloyu okumaya devam eder)
+	if settings.Version ~= 2 then
+		for group in pairs(DEFAULTS) do
+			local s = settings[group]
+			if type(s) == "table" then
+				local enabled = s.Enabled
+				table.clear(s)
+				s.Enabled = enabled
+			end
+		end
+		settings.Version = 2
+	end
 
 	local saved = {}
 	pcall(function()
@@ -174,57 +187,71 @@ return function(hub, page)
 	end
 
 	--------------------------------------------------------------------
-	-- AYAR EKRANI (içeriğin üstüne aşağıdan kayan cam sayfa)
+	-- AYAR PANELİ (ana panelin hemen sağında, panelle birlikte hareket eder)
 	--------------------------------------------------------------------
-	local Z = 20
-	local overlay = new("TextButton", { -- arkadaki kartlara tıklanmasın
-		Parent = hub.content,
-		Name = "AyarEkrani",
-		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = WHITE,
-		BackgroundTransparency = 1,
-		AutoButtonColor = false,
-		Text = "",
-		Visible = false,
-		ZIndex = Z,
-	})
+	local Z = 1
+	local SIDE_W, GAP = 320, 14
+	local OPEN_POS = UDim2.new(1, GAP, 0, 0)
+	local HIDDEN_POS = UDim2.new(1, -SIDE_W - 20, 0, 0) -- panelin arkasında
 	local sheet = new("Frame", {
-		Parent = overlay,
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 1, 10),
-		Size = UDim2.new(1, -28, 1, -6),
+		Parent = hub.holder,
+		Name = "AyarPaneli",
+		Position = HIDDEN_POS,
+		Size = UDim2.new(0, SIDE_W, 1, 0),
 		BackgroundColor3 = WHITE,
-		BackgroundTransparency = 0.25,
-		ZIndex = Z,
-	}, { corner(24), glassEdge(0, 1.4) })
+		BackgroundTransparency = THEME.GlassTransparency,
+		Visible = false,
+		ZIndex = 0, -- panelin arkasından kayarak çıkar
+	}, {
+		corner(28),
+		glassEdge(0, 1.6),
+		new("UIGradient", {
+			Rotation = 60,
+			Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 0),
+				NumberSequenceKeypoint.new(0.5, 0.22),
+				NumberSequenceKeypoint.new(1, 0.05),
+			}),
+		}),
+	})
 
 	local sheetTitle = label({
 		Parent = sheet,
-		Position = UDim2.fromOffset(20, 12),
-		Size = UDim2.new(1, -140, 0, 30),
+		Position = UDim2.fromOffset(22, 16),
+		Size = UDim2.new(1, -80, 0, 30),
 		TextSize = 20,
 		Font = THEME.FontBold,
 		ZIndex = Z + 1,
 	})
+	-- Kapat: yuvarlak cam buton, içinde çizgilerle çarpı
 	local doneBtn = new("TextButton", {
 		Parent = sheet,
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(1, -58, 0, 27),
-		Size = UDim2.fromOffset(84, 32),
-		BackgroundColor3 = THEME.Primary,
+		Position = UDim2.new(1, -34, 0, 31),
+		Size = UDim2.fromOffset(32, 32),
+		BackgroundColor3 = WHITE,
+		BackgroundTransparency = 0.3,
 		AutoButtonColor = false,
-		Text = "Bitti",
-		TextColor3 = WHITE,
-		TextSize = 14,
-		Font = THEME.FontBold,
+		Text = "",
 		ZIndex = Z + 1,
-	}, { round() })
+	}, { round(), glassEdge(0, 1.4) })
 	pressable(doneBtn)
-
+	for _, r in ipairs({ 45, -45 }) do
+		new("Frame", {
+			Parent = doneBtn,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(13, 2),
+			Rotation = r,
+			BackgroundColor3 = THEME.Text,
+			BorderSizePixel = 0,
+			ZIndex = Z + 2,
+		}, { round() })
+	end
 	local scroll = new("ScrollingFrame", {
 		Parent = sheet,
-		Position = UDim2.fromOffset(0, 52),
-		Size = UDim2.new(1, 0, 1, -56),
+		Position = UDim2.fromOffset(0, 58),
+		Size = UDim2.new(1, 0, 1, -62),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ScrollBarThickness = 3,
@@ -440,7 +467,7 @@ return function(hub, page)
 			local a = (v - minV) / (maxV - minV)
 			fill.Size = UDim2.fromScale(a, 1)
 			knob.Position = UDim2.fromScale(a, 0.5)
-			valueLabel.Text = tostring(v) .. suffix
+			valueLabel.Text = (item[8] and v >= maxV) and item[8] or tostring(v) .. suffix
 		end
 		show(s[item[2]])
 
@@ -613,7 +640,6 @@ return function(hub, page)
 	end
 
 	local openGroup = nil
-	local realCloseDetail = nil
 	local closeToken = 0
 
 	local function closeSettings(instant)
@@ -627,30 +653,35 @@ return function(hub, page)
 		end
 		sliding = nil
 		table.clear(live)
-		-- Sekmeler arası kaydırmayı geri ver
-		hub.swipe.Locked = false
-		if realCloseDetail then
-			hub.CloseDetail = realCloseDetail
-			realCloseDetail = nil
-		end
 		closeToken += 1
 		local token = closeToken
 		if instant then
-			overlay.Visible = false
+			sheet.Visible = false
+			sheet.Position = HIDDEN_POS
 			return
 		end
-		tween(overlay, 0.25, { BackgroundTransparency = 1 })
-		tween(sheet, 0.3, { Position = UDim2.new(0.5, 0, 1, 10) }, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
-		task.delay(0.31, function()
+		-- Panelin arkasına geri kayar
+		tween(sheet, 0.35, { Position = HIDDEN_POS }, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
+		task.delay(0.36, function()
 			if closeToken == token then
-				overlay.Visible = false
+				sheet.Visible = false
 			end
 		end)
 	end
 
 	local function openSettings(group)
-		if openGroup then
-			closeSettings(true)
+		if openGroup == group then
+			closeSettings() -- aynı çarka tekrar basınca kapanır
+			return
+		end
+		local wasOpen = openGroup ~= nil
+		if wasOpen then
+			if capture then
+				capture.Cancel()
+				capture = nil
+			end
+			sliding = nil
+			table.clear(live)
 		end
 		openGroup = group
 		closeToken += 1
@@ -667,29 +698,23 @@ return function(hub, page)
 		end
 		scroll.CanvasPosition = Vector2.zero
 
-		-- Ayar açıkken sayfa yana kaymasın; sekmeye basılırsa ayar kapansın
-		hub.swipe.Input, hub.swipe.Active = nil, false
-		hub.swipe.Locked = true
-		realCloseDetail = hub.CloseDetail
-		hub.CloseDetail = function()
-			closeSettings()
+		sheet.Visible = true
+		if wasOpen then
+			-- Diğer ayardan geçiş: hafifçe sağa itilip yerine oturur
+			sheet.Position = UDim2.new(1, GAP + 24, 0, 0)
+			tween(sheet, 0.45, { Position = OPEN_POS }, Enum.EasingStyle.Back)
+		else
+			sheet.Position = HIDDEN_POS
+			tween(sheet, 0.55, { Position = OPEN_POS }, Enum.EasingStyle.Back)
 		end
-
-		overlay.Visible = true
-		overlay.BackgroundTransparency = 1
-		tween(overlay, 0.3, { BackgroundTransparency = 0.55 })
-		sheet.Position = UDim2.new(0.5, 0, 1, 10)
-		tween(sheet, 0.55, { Position = UDim2.new(0.5, 0, 0, 4) }, Enum.EasingStyle.Back)
 	end
 
 	doneBtn.MouseButton1Click:Connect(function()
 		closeSettings()
 	end)
-	overlay.MouseButton1Click:Connect(function()
-		closeSettings() -- boşluğa basınca kapanır
-	end)
-	page:GetPropertyChangedSignal("Visible"):Connect(function()
-		if not page.Visible then
+	-- Hub küçülünce kapanır (sekme değişimi aşağıda her karede kontrol ediliyor)
+	hub.holder:GetPropertyChangedSignal("Visible"):Connect(function()
+		if not hub.holder.Visible then
 			closeSettings(true)
 		end
 	end)
@@ -698,7 +723,6 @@ return function(hub, page)
 			closeSettings(true)
 		end)
 	end
-
 	track(UserInputService.InputBegan:Connect(function(input)
 		if not capture then
 			return
@@ -735,6 +759,9 @@ return function(hub, page)
 		end
 	end))
 	track(game:GetService("RunService").RenderStepped:Connect(function()
+		if openGroup and not page.Visible then
+			closeSettings() -- başka sekmeye geçildi
+		end
 		if openGroup then
 			for _, fn in ipairs(live) do
 				fn()
@@ -778,28 +805,47 @@ return function(hub, page)
 				ZIndex = 3,
 			}, { corner(14), glassEdge(0, 1.4) })
 			pressable(gear)
-			-- Ayar simgesi: üç çizgi ve üzerlerinde düğmeler
-			for i, x in ipairs({ 0.65, 0.35, 0.58 }) do
-				local y = (i - 2) * 7
+			-- Çark simgesi: 4 çubuk (8 diş) + gövde + ortada delik
+			local icon = new("Frame", {
+				Parent = gear,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromOffset(22, 22),
+				BackgroundTransparency = 1,
+				ZIndex = 4,
+			})
+			for i = 0, 3 do
 				new("Frame", {
-					Parent = gear,
+					Parent = icon,
 					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.new(0.5, 0, 0.5, y),
-					Size = UDim2.fromOffset(18, 2),
+					Position = UDim2.fromScale(0.5, 0.5),
+					Size = UDim2.fromOffset(5, 21),
+					Rotation = i * 45,
 					BackgroundColor3 = THEME.Text,
 					BorderSizePixel = 0,
 					ZIndex = 4,
-				}, { round() })
-				new("Frame", {
-					Parent = gear,
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.new(0.5, (x - 0.5) * 18, 0.5, y),
-					Size = UDim2.fromOffset(6, 6),
-					BackgroundColor3 = WHITE,
-					ZIndex = 5,
-				}, { round(), stroke(THEME.Text, 0, 1.5) })
+				}, { corner(1) })
 			end
-			gear.MouseButton1Click:Connect(function()
+			new("Frame", {
+				Parent = icon,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromOffset(16, 16),
+				BackgroundColor3 = THEME.Text,
+				ZIndex = 5,
+			}, { round() })
+			new("Frame", {
+				Parent = icon,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromOffset(7, 7),
+				BackgroundColor3 = WHITE,
+				ZIndex = 6,
+			}, { round() })
+			local turns = 0			gear.MouseButton1Click:Connect(function()
+				-- basınca çark döner
+				turns += 1
+				tween(icon, 0.6, { Rotation = turns * 180 }, Enum.EasingStyle.Back)
 				openSettings(data.Settings)
 			end)
 		end
