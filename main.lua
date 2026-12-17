@@ -1,1 +1,1043 @@
-local _a={string.char(108,101,118,101,108),string.char(108,118,108),string.char(115,101,118,105,121,101)}local _b=game:GetService(string.char(80,108,97,121,101,114,115))local _c=game:GetService(string.char(85,115,101,114,73,110,112,117,116,83,101,114,118,105,99,101))local _d=game:GetService(string.char(82,117,110,83,101,114,118,105,99,101))return function(_e,_f)local _g,_h,_i,_j,_k,_l=_e.THEME,_e.WHITE,_e.BLACK,_e.LocalPlayer,_e.WIN_W,_e.WIN_H local _m,_n,_o,_p,_q,_r=_e.new,_e.corner,_e.round,_e.stroke,_e.glassEdge,_e.glassFill local _s,_t,_u,_v,_w,_x=_e.padding,_e.list,_e.label,_e.tween,_e.isPress,_e.track local _y,_z,_A,_B,_C,_D=_e.createFader,_e.getHeadshot,_e.notify,_e.setIslandLive,_e.card,_e.sectionHeader local _E,_F,_G,_H,_I,_J=_e.chip,_e.pillButton,_e.makeSwitch,_e.holder,_e.main,_e.content local _K,_L,_M=_e.viewportScale,_e.jelly,_e.swipe local _N=_D(_f,string.char(79,89,85,78,67,85,76,65,82,32,32,226,128,162,32,32,100,101,116,97,121,32,105,195,167,105,110,32,195,188,115,116,195,188,110,101,32,98,97,115),1)local _O=_u({Parent=_N,AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-6,0,4),Size=UDim2.new(0.5,0,1,-4),Text=string.char(48),TextSize=12,Font=_g.FontBold,TextColor3=_g.SubText,TextXAlignment=Enum.TextXAlignment.Right,ZIndex=2,})local _P=_C(_f,42,2)_u({Parent=_P,Position=UDim2.fromOffset(12,0),Size=UDim2.fromOffset(22,42),Text=string.char(240,159,148,141),TextSize=14,TextXAlignment=Enum.TextXAlignment.Center,ZIndex=3,})local _Q=_m(string.char(84,101,120,116,66,111,120),{Parent=_P,Position=UDim2.fromOffset(40,0),Size=UDim2.new(1,-52,1,0),BackgroundTransparency=1,Text="",PlaceholderText=string.char(79,121,117,110,99,117,32,97,114,97,46,46,46),PlaceholderColor3=_g.SubText,TextColor3=_g.Text,TextSize=15,Font=_g.Font,TextXAlignment=Enum.TextXAlignment.Left,ClearTextOnFocus=false,ZIndex=3,})local _R=_m(string.char(70,114,97,109,101),{Parent=_f,LayoutOrder=3,Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,},{_m(string.char(85,73,76,105,115,116,76,97,121,111,117,116),{Padding=UDim.new(0,8),HorizontalAlignment=Enum.HorizontalAlignment.Center,SortOrder=Enum.SortOrder.Name,}),})local _S=_u({Parent=_f,LayoutOrder=4,Size=UDim2.new(1,0,0,60),Text=string.char(83,117,110,117,99,117,100,97,32,98,97,197,159,107,97,32,111,121,117,110,99,117,32,121,111,107),TextSize=15,TextColor3=_g.SubText,TextXAlignment=Enum.TextXAlignment.Center,Visible=false,ZIndex=2,})local _T={}local _U={}local function _V(_W)local _X=_W.Character if not _X or _X:FindFirstChild(string.char(69,110,101,115,72,85,66,95,69,83,80))then return end _m(string.char(72,105,103,104,108,105,103,104,116),{Name=string.char(69,110,101,115,72,85,66,95,69,83,80),Adornee=_X,FillColor=_h,FillTransparency=0.6,OutlineColor=_h,OutlineTransparency=0,DepthMode=Enum.HighlightDepthMode.AlwaysOnTop,Parent=_X,})end local function _Y(_Z)local _ba=_Z.Character local _bb=_ba and _ba:FindFirstChild(string.char(69,110,101,115,72,85,66,95,69,83,80))if _bb then _bb:Destroy()end end local function _bc(_bd,_be)if _U[_bd]then _U[_bd]:Disconnect()_U[_bd]=nil end if _be then _T[_bd]=true _V(_bd)_U[_bd]=_bd.CharacterAdded:Connect(function()task.wait(0.2)if _T[_bd]then _V(_bd)end end)else _T[_bd]=nil _Y(_bd)end end local _bf={}local _bg=nil local _bh=nil local function _bi(_bj)local _bk=_bj.Character return _bk and _bk:FindFirstChildOfClass(string.char(72,117,109,97,110,111,105,100))end local function _bl()for _bm,_bn in pairs(_bf)do _bn.UpdateSpec()end end local function _bo()_bg=nil _B(nil)if _bh then _bh:Disconnect()_bh=nil end local _bp=_bi(_j)if _bp and workspace.CurrentCamera then workspace.CurrentCamera.CameraSubject=_bp end _bl()end local function _bq(_br,_bs)local _bt={}for _bu,_bv in pairs(_bf)do table.insert(_bt,{Player=_bu,Name=_bv.Frame.Name})end table.sort(_bt,function(_bw,_bx)return _bw.Name<_bx.Name end)for _by,_bz in ipairs(_bt)do if _bz.Player==_br and#_bt>1 then return _bt[(_by-1+_bs)%#_bt+1].Player end end return nil end local _bA function _bA(_bB)if _bh then _bh:Disconnect()end _bg=_bB _B(_bB,function()_bo()_A(string.char(196,176,122,108,101,109,101,32,100,117,114,100,117),string.char(75,97,109,101,114,97,32,115,97,110,97,32,103,101,114,105,32,100,195,182,110,100,195,188,46))end,function(_bC)local _bD=_bq(_bB,_bC)if _bD then _bA(_bD)end return _bD~=nil end)local _bE=_bi(_bB)if _bE then workspace.CurrentCamera.CameraSubject=_bE end _bh=_bB.CharacterAdded:Connect(function(_bF)local _bG=_bF:WaitForChild(string.char(72,117,109,97,110,111,105,100),5)if _bG and _bg==_bB then workspace.CurrentCamera.CameraSubject=_bG end end)_bl()end _x(_j.CharacterAdded:Connect(function()if _bg then task.wait(0.3)local _bH=_bg and _bi(_bg)if _bH then workspace.CurrentCamera.CameraSubject=_bH end end end))local function _bI(_bJ)local _bK,_bL=_j.Character,_bJ.Character local _bM=_bK and _bK:FindFirstChild(string.char(72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116))local _bN=_bL and _bL:FindFirstChild(string.char(72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116))if _bM and _bN then _bM.CFrame=_bN.CFrame*CFrame.new(0,0,3)_A(string.char(84,101,108,101,112,111,114,116),_bJ.DisplayName..string.char(32,111,121,117,110,99,117,115,117,110,97,32,196,177,197,159,196,177,110,108,97,110,100,196,177,110,46),_g.Green)else _A(string.char(84,101,108,101,112,111,114,116,32,98,97,197,159,97,114,196,177,115,196,177,122),string.char(75,97,114,97,107,116,101,114,32,98,117,108,117,110,97,109,97,100,196,177,46),_g.Red)end end local _bO,_bP,_bQ do local _bR,_bS=UDim2.fromOffset(20,110),UDim2.new(1,-40,1,-122)local _bT=_y(_J)local _bU=nil local function _bV(_bW)local _bX=_bW.Character return _bX and _bX:FindFirstChild(string.char(72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116))end local function _bY(_bZ)local _ca=_bZ.Character local _cb,_cc if _ca then local _cd=_ca:FindFirstChild(string.char(65,110,105,109,97,116,101))local _ce=_cd and _cd:FindFirstChild(string.char(105,100,108,101))local _cf=_ce and _ce:FindFirstChildOfClass(string.char(65,110,105,109,97,116,105,111,110))_cc=_cf and _cf.AnimationId local _cg=_ca.Archivable _ca.Archivable=true _cb=_ca:Clone()_ca.Archivable=_cg end if not _cb or not _cb:FindFirstChildWhichIsA(string.char(66,97,115,101,80,97,114,116),true)then _cb=_b:CreateHumanoidModelFromUserId(_bZ.UserId)end local _ch=_cb:FindFirstChild(string.char(72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116))for _ci,_cj in ipairs(_cb:GetDescendants())do if _cj:IsA(string.char(76,117,97,83,111,117,114,99,101,67,111,110,116,97,105,110,101,114))or _cj:IsA(string.char(72,105,103,104,108,105,103,104,116))or _cj:IsA(string.char(70,111,114,99,101,70,105,101,108,100))or _cj:IsA(string.char(83,111,117,110,100))or _cj:IsA(string.char(66,105,108,108,98,111,97,114,100,71,117,105))or _cj:IsA(string.char(84,111,111,108))then _cj:Destroy()elseif _cj:IsA(string.char(66,97,115,101,80,97,114,116))then _cj.Anchored=_ch==nil or _cj==_ch end end local _ck=_cb:FindFirstChildOfClass(string.char(72,117,109,97,110,111,105,100))if _ck then _ck.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None end return _cb,_ck,_cc end local function _cl(_cm,_cn,_co)local _cp=_m(string.char(86,105,101,119,112,111,114,116,70,114,97,109,101),{Parent=_cm,Position=UDim2.fromOffset(6,6),Size=UDim2.new(1,-12,1,-66),BackgroundTransparency=1,Ambient=Color3.fromRGB(190,190,198),LightColor=_h,LightDirection=Vector3.new(0.5,-0.8,1),ZIndex=3,})local _cq=_m(string.char(73,109,97,103,101,76,97,98,101,108),{Parent=_cm,Position=UDim2.fromOffset(6,6),Size=UDim2.new(1,-12,1,-66),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Fit,Image="",ZIndex=2,})local _cr=_m(string.char(84,101,120,116,66,117,116,116,111,110),{Parent=_cm,Size=UDim2.new(1,0,1,-60),BackgroundTransparency=1,AutoButtonColor=false,Text="",ZIndex=4,})local _cs=_m(string.char(67,97,109,101,114,97),{Parent=_cp,FieldOfView=30})_cp.CurrentCamera=_cs local _ct,_cu,_cv=false,nil,12 local _cw,_cx=0.9,-2.2 local _cy,_cz=nil,0 _cr.InputBegan:Connect(function(_cA)if _w(_cA)then _cy,_cz=_cA,_cA.Position.X end end)local _cD=_c.InputChanged:Connect(function(_cB)if _cy and(_cB==_cy or _cB.UserInputType==Enum.UserInputType.MouseMovement)then local _cC=_cB.Position.X-_cz _cz=_cB.Position.X _cw+=_cC*0.012 _cx=math.clamp(_cC*0.5,-9,9)end end)local _cF=_c.InputEnded:Connect(function(_cE)if _cE==_cy or _cE.UserInputType==Enum.UserInputType.MouseButton1 then _cy=nil end end)local _cI=_d.RenderStepped:Connect(function(_cG)if not _ct or not _H.Visible then return end if not _cy then _cx=_cx+(0.45-_cx)*math.min(1,_cG*2)_cw+=_cx*_cG end local _cH=_cu+Vector3.new(math.sin(_cw)*_cv,_cv*0.07,-math.cos(_cw)*_cv)_cs.CFrame=CFrame.lookAt(_cH,_cu)end)table.insert(_co.Conns,_cD)table.insert(_co.Conns,_cF)table.insert(_co.Conns,_cI)task.spawn(function()local _cJ,_cK,_cL,_cM=pcall(_bY,_cn)if _bU~=_co then if _cJ and _cK then _cK:Destroy()end return end if _cJ and _cK then _cJ=pcall(function()local _cN=_m(string.char(87,111,114,108,100,77,111,100,101,108),{Parent=_cp})_cK:PivotTo(CFrame.new(0,0,0))_cK.Parent=_cN local _cO,_cP=_cK:GetBoundingBox()_cu=_cO.Position _cv=math.max(_cP.Y,_cP.X,4)*0.5/math.tan(math.rad(15))*1.18 end)_ct=_cJ pcall(function()local _cQ=_cL:FindFirstChildOfClass(string.char(65,110,105,109,97,116,111,114))or _m(string.char(65,110,105,109,97,116,111,114),{Parent=_cL})local _cR=_cQ:LoadAnimation(_m(string.char(65,110,105,109,97,116,105,111,110),{AnimationId=_cM}))_cR.Looped=true _cR:Play()end)end if not _ct then local _cS,_cT=pcall(function()return _b:GetUserThumbnailAsync(_cn.UserId,Enum.ThumbnailType.AvatarThumbnail,Enum.ThumbnailSize.Size420x420)end)if _cS then _cq.Image=_cT end end end)end local function _cU(_cV)local _da={{string.char(75,117,108,108,97,110,196,177,99,196,177,32,73,68),function()return tostring(_cV.UserId)end},{string.char(72,101,115,97,112,32,121,97,197,159,196,177),function()local _cW=_cV.AccountAge return _cW>=365 and string.format(string.char(37,46,49,102,32,121,196,177,108),_cW/365)or _cW..string.char(32,103,195,188,110)end},{string.char(72,101,115,97,112,32,97,195,167,196,177,108,196,177,197,159,196,177),function()return os.date(string.char(37,100,46,37,109,46,37,89),os.time()-_cV.AccountAge*86400)end},{string.char(85,122,97,107,108,196,177,107),function()local _cX,_cY=_bV(_j),_bV(_cV)return math.floor((_cX.Position-_cY.Position).Magnitude+0.5)..string.char(32,115,116,117,100)end},{string.char(72,196,177,122),function()return math.floor(_bV(_cV).AssemblyLinearVelocity.Magnitude+0.5)..string.char(32,115,116,117,100,47,115,110)end},{string.char(69,108,105,110,100,101,107,105,32,101,197,159,121,97),function()local _cZ=_cV.Character:FindFirstChildOfClass(string.char(84,111,111,108))return _cZ and _cZ.Name or string.char(66,111,197,159)end},{string.char(84,97,107,196,177,109),function()return _cV.Team and _cV.Team.Name or string.char(89,111,107)end},{string.char(65,118,97,116,97,114,32,116,105,112,105),function()return _bi(_cV).RigType.Name end},{string.char(89,195,188,114,195,188,109,101,32,104,196,177,122,196,177),function()return tostring(math.floor(_bi(_cV).WalkSpeed+0.5))end},}local _db=_cV:FindFirstChild(string.char(108,101,97,100,101,114,115,116,97,116,115))if _db then for _dc,_dd in ipairs(_db:GetChildren())do if _dd:IsA(string.char(86,97,108,117,101,66,97,115,101))and not table.find(_a,_dd.Name:lower())then table.insert(_da,{_dd.Name,function()return tostring(_dd.Value)end})end end end return _da end local function _de(_df,_dg)local _dh=_m(string.char(70,114,97,109,101),{Parent=_dg.Frame,Size=UDim2.fromScale(1,1),BackgroundTransparency=1,})local _di=_m(string.char(70,114,97,109,101),{Parent=_dh,Position=UDim2.fromOffset(10,10),Size=UDim2.new(0,208,1,-20),BackgroundColor3=_h,BackgroundTransparency=0.6,},{_n(18),_q(0.1,1)})_m(string.char(70,114,97,109,101),{Parent=_di,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(0.5,0,1,-72),Size=UDim2.fromOffset(116,16),BackgroundColor3=_i,BackgroundTransparency=0.88,},{_o()})_cl(_di,_df,_dg)_u({Parent=_di,Position=UDim2.new(0,14,1,-48),Size=UDim2.new(0.5,-14,0,18),Text=string.char(67,97,110),TextSize=13,Font=_g.FontBold,TextColor3=_g.SubText,ZIndex=3,})local _dj=_u({Parent=_di,AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-14,1,-48),Size=UDim2.new(0.6,0,0,18),Text=string.char(45),TextSize=13,Font=_g.FontBold,TextXAlignment=Enum.TextXAlignment.Right,ZIndex=3,})local _dk=_m(string.char(70,114,97,109,101),{Parent=_di,Position=UDim2.new(0,14,1,-26),Size=UDim2.new(1,-28,0,8),BackgroundColor3=_i,BackgroundTransparency=0.88,ZIndex=3,},{_o()})local _dl=_m(string.char(70,114,97,109,101),{Parent=_dk,Size=UDim2.fromScale(0,1),BackgroundColor3=_g.Green,},{_o()})local _dm=_m(string.char(70,114,97,109,101),{Parent=_dh,Position=UDim2.fromOffset(232,12),Size=UDim2.new(1,-244,1,-22),BackgroundTransparency=1,})_u({Parent=_dm,Size=UDim2.new(1,-80,0,28),Text=_df.DisplayName,TextSize=26,Font=_g.FontBold,})_u({Parent=_dm,Position=UDim2.fromOffset(0,28),Size=UDim2.new(1,-80,0,18),Text=string.char(64).._df.Name,TextSize=15,TextColor3=_g.SubText,})local _dn=_F(_dm,string.char(71,101,114,105),string.char(116,105,110,116),66,1)_dn.AnchorPoint=Vector2.new(1,0)_dn.Position=UDim2.fromScale(1,0)_dn.MouseButton1Click:Connect(function()_bP()end)local _do=_m(string.char(70,114,97,109,101),{Parent=_dm,Position=UDim2.fromOffset(0,52),Size=UDim2.new(1,0,0,22),BackgroundTransparency=1,},{_t(6,Enum.FillDirection.Horizontal)})local _dp=_df.MembershipType==Enum.MembershipType.Premium _E(_do,_dp and string.char(80,114,101,109,105,117,109)or string.char(83,116,97,110,100,97,114,116),_dp and _g.Gold or _g.SubText,1)if _df.AccountAge<30 then _E(_do,string.char(89,101,110,105,32,104,101,115,97,112),_g.Orange,2)end if _df.UserId==game.CreatorId and game.CreatorType==Enum.CreatorType.User then _E(_do,string.char(79,121,117,110,117,110,32,115,97,104,105,98,105),_g.Red,3)end local _dq=_E(_do,string.char(65,114,107,97,100,97,197,159,196,177,110),_g.Green,4)_dq.Visible=false task.spawn(function()local _dr,_ds=pcall(function()return _j:IsFriendsWith(_df.UserId)end)_dq.Visible=_dr and _ds==true end)local _dt=_m(string.char(83,99,114,111,108,108,105,110,103,70,114,97,109,101),{Parent=_dm,Position=UDim2.fromOffset(0,82),Size=UDim2.new(1,0,1,-124),BackgroundTransparency=1,BorderSizePixel=0,ScrollBarThickness=3,ScrollBarImageColor3=_i,ScrollBarImageTransparency=0.75,CanvasSize=UDim2.new(),AutomaticCanvasSize=Enum.AutomaticSize.Y,ScrollingDirection=Enum.ScrollingDirection.Y,},{_s(2,4,2,6),_m(string.char(85,73,71,114,105,100,76,97,121,111,117,116),{CellSize=UDim2.new(1/3,-6,0,54),CellPadding=UDim2.fromOffset(8,8),SortOrder=Enum.SortOrder.LayoutOrder,}),})local _du={}for _dv,_dw in ipairs(_cU(_df))do local _dx=_m(string.char(70,114,97,109,101),{Parent=_dt,LayoutOrder=_dv,BackgroundColor3=_h,BackgroundTransparency=0.55,},{_n(14),_q(0.1,1)})_u({Parent=_dx,Position=UDim2.fromOffset(11,8),Size=UDim2.new(1,-18,0,16),Text=_dw[1],TextSize=12,Font=_g.FontMedium,TextColor3=_g.SubText,})_du[_dv]={Get=_dw[2],Label=_u({Parent=_dx,Position=UDim2.fromOffset(11,25),Size=UDim2.new(1,-18,0,20),Text=string.char(45),TextSize=16,Font=_g.FontBold,}),}end local _dy=_m(string.char(70,114,97,109,101),{Parent=_dm,Position=UDim2.new(0,0,1,-32),Size=UDim2.new(1,0,0,32),BackgroundTransparency=1,},{_t(8,Enum.FillDirection.Horizontal)})local _dz=_F(_dy,string.char(196,176,122,108,101),string.char(103,108,97,115,115),86,1)local _dA=_F(_dy,string.char(73,197,159,196,177,110,108,97,110),string.char(116,105,110,116),86,2)local _dB=_F(_dy,string.char(69,83,80,32,97,195,167),string.char(116,105,110,116),86,3)local _dC=_F(_dy,string.char(73,68,32,107,111,112,121,97,108,97),string.char(116,105,110,116),92,4)local function _dD()for _dE,_dF in ipairs(_du)do local _dG,_dH=pcall(_dF.Get)local _dI=_dG and tostring(_dH)or string.char(45)if _dF.Label.Text~=_dI then _dF.Label.Text=_dI end end local _dJ=_bi(_df)local _dK,_dL=_dJ and _dJ.Health or 0,_dJ and _dJ.MaxHealth or 100 local _dM=_dL>0 and math.clamp(_dK/_dL,0,1)or 0 _dj.Text=_dJ and math.floor(_dK+0.5)..string.char(32,47,32)..math.floor(_dL+0.5)or string.char(45)_v(_dl,0.35,{Size=UDim2.fromScale(_dM,1),BackgroundColor3=_dM>0.5 and _g.Green or _dM>0.25 and _g.Orange or _g.Red,})_dz.Text=_bg==_df and string.char(68,117,114,100,117,114)or string.char(196,176,122,108,101)_dB.Text=_T[_df]and string.char(69,83,80,32,107,97,112,97,116)or string.char(69,83,80,32,97,195,167)end _dz.MouseButton1Click:Connect(function()if _bg==_df then _bo()_A(string.char(196,176,122,108,101,109,101,32,100,117,114,100,117),string.char(75,97,109,101,114,97,32,115,97,110,97,32,103,101,114,105,32,100,195,182,110,100,195,188,46))else _bA(_df)end _dD()end)_dA.MouseButton1Click:Connect(function()_bI(_df)end)_dB.MouseButton1Click:Connect(function()if _bf[_df]then _bf[_df].SetEsp(not _T[_df])end _dD()end)_dC.MouseButton1Click:Connect(function()local _dO=pcall(function()local _dN=setclipboard or toclipboard _dN(tostring(_df.UserId))end)if _dO then _A(string.char(73,68,32,107,111,112,121,97,108,97,110,100,196,177),_df.DisplayName..string.char(58,32).._df.UserId,_g.Green)else _A(string.char(75,111,112,121,97,108,97,110,97,109,97,100,196,177),string.char(66,117,32,111,114,116,97,109,32,112,97,110,111,121,97,32,121,97,122,109,97,121,196,177,32,100,101,115,116,101,107,108,101,109,105,121,111,114,46),_g.Red)end end)_dD()task.spawn(function()while _bU==_dg and _dg.Frame.Parent do if _H.Visible then _dD()end task.wait(0.25)end end)return _dh end local function _dP(_dQ)local _dR=_K.Scale local _dS=_bf[_dQ]and _bf[_dQ].Frame if _dS then local _dT,_dU=_dS.AbsolutePosition-_I.AbsolutePosition,_dS.AbsoluteSize local _dV=math.clamp(_dT.Y/_dR,110,_l-80)return UDim2.fromOffset(_dT.X/_dR,_dV),UDim2.fromOffset(_dU.X/_dR,_dU.Y/_dR)end return UDim2.fromOffset(_k/2-150,240),UDim2.fromOffset(300,66)end local function _dW(_dX)_J.Visible=true local _dY=_bT.show(_dX)if _dX==0 then _bT.clear(_dY)else task.delay(_dX+0.05,function()if not _M.Locked then _bT.clear(_dY)end end)end end function _bO(_dZ)if _M.Locked or not _bf[_dZ]then return end _M.Locked=true local _ea,_eb=_dP(_dZ)local _ec={Player=_dZ,Conns={},Busy=true}_bU=_ec _ec.Frame=_m(string.char(70,114,97,109,101),{Parent=_I,Position=_ea,Size=_eb,BackgroundColor3=_h,BackgroundTransparency=_g.CardTransparency,ZIndex=4,},{_n(24),_q(0,1.4),_r()})_bT.hide(0.18)task.delay(0.2,function()if _bU==_ec then _J.Visible=false end end)_v(_ec.Frame,0.55,{Position=_bR,Size=_bS},Enum.EasingStyle.Back)_L.H.V=_L.H.V+120 local _ed=_de(_dZ,_ec)_ec.Fader=_y(_ed)_ec.Fader.hide(0)task.delay(0.22,function()if _bU==_ec then _ec.Fader.show(0.3)end end)task.delay(0.6,function()_ec.Busy=false end)end function _bP(_ee,_ef)local _eg=_bU if _ef then if _eg and not _eg.Busy then return end _ee=true end if not _eg then if _ee and not _M.Locked then _dW(0)end return end _bU=nil _M.Locked=false for _eh,_ei in ipairs(_eg.Conns)do _ei:Disconnect()end if _ee then _eg.Frame:Destroy()_dW(0)return end _eg.Fader.hide(0.12)local _ej,_ek=_dP(_eg.Player)task.delay(0.06,function()_v(_eg.Frame,0.36,{Position=_ej,Size=_ek})end)_dW(0.35)task.delay(0.26,function()_v(_eg.Frame,0.14,{BackgroundTransparency=1})end)task.delay(0.42,function()_eg.Frame:Destroy()end)end _bQ=function()return _bU and _bU.Player end end local function _el()local _em=_Q.Text:lower()local _en=0 for _eo,_ep in pairs(_bf)do local _eq=_em==""or _ep.Search:find(_em,1,true)~=nil _ep.Frame.Visible=_eq if _eq then _en+=1 end end _O.Text=#_b:GetPlayers()..string.char(32,111,121,117,110,99,117)_S.Text=_em==""and string.char(83,117,110,117,99,117,100,97,32,98,97,197,159,107,97,32,111,121,117,110,99,117,32,121,111,107)or string.char(83,111,110,117,195,167,32,98,117,108,117,110,97,109,97,100,196,177)_S.Visible=_en==0 end _Q:GetPropertyChangedSignal(string.char(84,101,120,116)):Connect(_el)local function _er(_es)if _es==_j or _bf[_es]then return end local _et=_m(string.char(70,114,97,109,101),{Parent=_R,Name=_es.DisplayName:lower()..string.char(95).._es.UserId,Size=UDim2.new(1,0,0,66),BackgroundColor3=_h,BackgroundTransparency=_g.CardTransparency,ZIndex=2,},{_n(20),_q(),_r()})local _eu=_m(string.char(73,109,97,103,101,76,97,98,101,108),{Parent=_et,Position=UDim2.fromOffset(12,11),Size=UDim2.fromOffset(44,44),BackgroundColor3=Color3.fromRGB(232,232,238),Image="",ZIndex=3,},{_o(),_p(_h,0,2)})task.spawn(function()_eu.Image=_z(_es.UserId)end)_u({Parent=_et,Position=UDim2.fromOffset(68,13),Size=UDim2.new(1,-340,0,20),Text=_es.DisplayName,TextSize=16,Font=_g.FontBold,ZIndex=3,})_u({Parent=_et,Position=UDim2.fromOffset(68,33),Size=UDim2.new(1,-340,0,18),Text=string.char(64).._es.Name,TextSize=14,TextColor3=_g.SubText,ZIndex=3,})local _ev=_m(string.char(70,114,97,109,101),{Parent=_et,AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-12,0.5,0),Size=UDim2.fromOffset(260,32),BackgroundTransparency=1,ZIndex=3,},{_m(string.char(85,73,76,105,115,116,76,97,121,111,117,116),{FillDirection=Enum.FillDirection.Horizontal,HorizontalAlignment=Enum.HorizontalAlignment.Right,VerticalAlignment=Enum.VerticalAlignment.Center,Padding=UDim.new(0,8),SortOrder=Enum.SortOrder.LayoutOrder,}),})local _ew=_m(string.char(84,101,120,116,66,117,116,116,111,110),{Parent=_et,Size=UDim2.fromScale(1,1),BackgroundTransparency=1,AutoButtonColor=false,Text="",Name=string.char(79,112,101,110,68,101,116,97,105,108),ZIndex=2,})_ew.MouseButton1Click:Connect(function()_bO(_es)end)local _ex=_F(_ev,string.char(196,176,122,108,101),string.char(103,108,97,115,115),86,1)local _ey=_F(_ev,string.char(84,80),string.char(116,105,110,116),50,2)_u({Parent=_ev,LayoutOrder=3,Size=UDim2.fromOffset(30,32),Text=string.char(69,83,80),TextSize=13,Font=_g.FontBold,TextColor3=_g.SubText,TextXAlignment=Enum.TextXAlignment.Right,ZIndex=3,})local _eA=_G(_ev,false,function(_ez)_bc(_es,_ez)_A(string.char(69,83,80,32)..(_ez and string.char(97,195,167,196,177,108,100,196,177)or string.char(107,97,112,97,110,100,196,177)),_es.DisplayName..string.char(32,40,64).._es.Name..string.char(41),_ez and _g.Green or _g.Red)end,4)local function _eB()local _eC=_bg==_es _ex.Text=_eC and string.char(68,117,114,100,117,114)or string.char(196,176,122,108,101)end _ex.MouseButton1Click:Connect(function()if _bg==_es then _bo()_A(string.char(196,176,122,108,101,109,101,32,100,117,114,100,117),string.char(75,97,109,101,114,97,32,115,97,110,97,32,103,101,114,105,32,100,195,182,110,100,195,188,46))else _bA(_es)end end)_ey.MouseButton1Click:Connect(function()_bI(_es)end)local _eD=_m(string.char(85,73,83,99,97,108,101),{Parent=_et,Scale=0.9})_v(_eD,0.45,{Scale=1},Enum.EasingStyle.Back)_ew.MouseEnter:Connect(function()_v(_eD,0.25,{Scale=1.012})end)_ew.MouseLeave:Connect(function()_v(_eD,0.25,{Scale=1})end)_ew.MouseButton1Down:Connect(function()_v(_eD,0.1,{Scale=0.98})end)_bf[_es]={Frame=_et,UpdateSpec=_eB,SetEsp=_eA,Search=(_es.DisplayName..string.char(32).._es.Name):lower(),}_el()end local function _eE(_eF)if _bQ()==_eF then _bP()_A(string.char(79,121,117,110,99,117,32,97,121,114,196,177,108,100,196,177),_eF.DisplayName..string.char(32,111,121,117,110,100,97,110,32,195,167,196,177,107,116,196,177,46),_g.Orange)end if _bg==_eF then _bo()end _bc(_eF,false)if _bf[_eF]then _bf[_eF].Frame:Destroy()_bf[_eF]=nil end _el()end for _eG,_eH in ipairs(_b:GetPlayers())do _er(_eH)end _el()_x(_b.PlayerAdded:Connect(_er))_x(_b.PlayerRemoving:Connect(function(_eI)_eE(_eI)task.defer(_el)end))_e.CloseDetail=_bP _e.onClose(function()_bP(true)if _bg then _bo()end for _eJ,_eK in ipairs(_b:GetPlayers())do _bc(_eK,false)end end)end
+-- ENES HUB - MAIN sekmesi: oyuncular (Panel.lua yükler, tek başına çalıştırılmaz)
+
+-- Oyuncu detayında gösterilmeyecek skorlar (küçük harfle)
+local HIDDEN_STATS = { "level", "lvl", "seviye" }
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+return function(hub, page)
+	local THEME, WHITE, BLACK, LocalPlayer, WIN_W, WIN_H = hub.THEME, hub.WHITE, hub.BLACK, hub.LocalPlayer, hub.WIN_W, hub.WIN_H
+	local new, corner, round, stroke, glassEdge, glassFill = hub.new, hub.corner, hub.round, hub.stroke, hub.glassEdge, hub.glassFill
+	local padding, list, label, tween, isPress, track = hub.padding, hub.list, hub.label, hub.tween, hub.isPress, hub.track
+	local createFader, getHeadshot, notify, setIslandLive, card, sectionHeader = hub.createFader, hub.getHeadshot, hub.notify, hub.setIslandLive, hub.card, hub.sectionHeader
+	local chip, pillButton, makeSwitch, holder, main, content = hub.chip, hub.pillButton, hub.makeSwitch, hub.holder, hub.main, hub.content
+	local viewportScale, jelly, swipe = hub.viewportScale, hub.jelly, hub.swipe
+
+	local playersHeader = sectionHeader(page, "OYUNCULAR  •  detay için üstüne bas", 1)
+	local countLabel = label({
+		Parent = playersHeader,
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -6, 0, 4),
+		Size = UDim2.new(0.5, 0, 1, -4),
+		Text = "0",
+		TextSize = 12,
+		Font = THEME.FontBold,
+		TextColor3 = THEME.SubText,
+		TextXAlignment = Enum.TextXAlignment.Right,
+		ZIndex = 2,
+	})
+
+	-- Arama kutusu
+	local searchCard = card(page, 42, 2)
+	label({
+		Parent = searchCard,
+		Position = UDim2.fromOffset(12, 0),
+		Size = UDim2.fromOffset(22, 42),
+		Text = "🔍",
+		TextSize = 14,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		ZIndex = 3,
+	})
+	local searchBox = new("TextBox", {
+		Parent = searchCard,
+		Position = UDim2.fromOffset(40, 0),
+		Size = UDim2.new(1, -52, 1, 0),
+		BackgroundTransparency = 1,
+		Text = "",
+		PlaceholderText = "Oyuncu ara...",
+		PlaceholderColor3 = THEME.SubText,
+		TextColor3 = THEME.Text,
+		TextSize = 15,
+		Font = THEME.Font,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ClearTextOnFocus = false,
+		ZIndex = 3,
+	})
+
+	local playerList = new("Frame", {
+		Parent = page,
+		LayoutOrder = 3,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		BackgroundTransparency = 1,
+	}, {
+		new("UIListLayout", {
+			Padding = UDim.new(0, 8),
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			SortOrder = Enum.SortOrder.Name,
+		}),
+	})
+
+	local emptyLabel = label({
+		Parent = page,
+		LayoutOrder = 4,
+		Size = UDim2.new(1, 0, 0, 60),
+		Text = "Sunucuda başka oyuncu yok",
+		TextSize = 15,
+		TextColor3 = THEME.SubText,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		Visible = false,
+		ZIndex = 2,
+	})
+
+	-- ---------- ESP ----------
+	local espEnabled = {}
+	local espConns = {}
+
+	local function applyHighlight(plr)
+		local char = plr.Character
+		if not char or char:FindFirstChild("EnesHUB_ESP") then
+			return
+		end
+		new("Highlight", {
+			Name = "EnesHUB_ESP",
+			Adornee = char,
+			FillColor = WHITE,
+			FillTransparency = 0.6,
+			OutlineColor = WHITE,
+			OutlineTransparency = 0,
+			DepthMode = Enum.HighlightDepthMode.AlwaysOnTop,
+			Parent = char,
+		})
+	end
+
+	local function removeHighlight(plr)
+		local char = plr.Character
+		local h = char and char:FindFirstChild("EnesHUB_ESP")
+		if h then
+			h:Destroy()
+		end
+	end
+
+	local function setESP(plr, on)
+		if espConns[plr] then
+			espConns[plr]:Disconnect()
+			espConns[plr] = nil
+		end
+		if on then
+			espEnabled[plr] = true
+			applyHighlight(plr)
+			-- Oyuncu ölüp doğarsa highlight'ı tekrar ekle
+			espConns[plr] = plr.CharacterAdded:Connect(function()
+				task.wait(0.2)
+				if espEnabled[plr] then
+					applyHighlight(plr)
+				end
+			end)
+		else
+			espEnabled[plr] = nil
+			removeHighlight(plr)
+		end
+	end
+
+	-- ---------- İZLEME (Spectate) ----------
+	local rows = {}
+	local spectating = nil
+	local specConn = nil
+
+	local function getHumanoid(plr)
+		local char = plr.Character
+		return char and char:FindFirstChildOfClass("Humanoid")
+	end
+
+	local function refreshRows()
+		for _, r in pairs(rows) do
+			r.UpdateSpec()
+		end
+	end
+
+	local function stopSpectate()
+		spectating = nil
+		setIslandLive(nil)
+		if specConn then
+			specConn:Disconnect()
+			specConn = nil
+		end
+		local hum = getHumanoid(LocalPlayer)
+		if hum and workspace.CurrentCamera then
+			workspace.CurrentCamera.CameraSubject = hum
+		end
+		refreshRows()
+	end
+
+	-- Listedeki sıraya göre sonraki / önceki oyuncu (sona gelince başa döner)
+	local function neighborPlayer(plr, dir)
+		local order = {}
+		for p, r in pairs(rows) do
+			table.insert(order, { Player = p, Name = r.Frame.Name })
+		end
+		table.sort(order, function(a, b)
+			return a.Name < b.Name
+		end)
+		for i, item in ipairs(order) do
+			if item.Player == plr and #order > 1 then
+				return order[(i - 1 + dir) % #order + 1].Player
+			end
+		end
+		return nil
+	end
+
+	local startSpectate
+	function startSpectate(plr)
+		if specConn then
+			specConn:Disconnect()
+		end
+		spectating = plr
+		setIslandLive(plr, function()
+			stopSpectate()
+			notify("İzleme durdu", "Kamera sana geri döndü.")
+		end, function(dir)
+			local other = neighborPlayer(plr, dir)
+			if other then
+				startSpectate(other)
+			end
+			return other ~= nil
+		end)
+		local hum = getHumanoid(plr)
+		if hum then
+			workspace.CurrentCamera.CameraSubject = hum
+		end
+		specConn = plr.CharacterAdded:Connect(function(char)
+			local h = char:WaitForChild("Humanoid", 5)
+			if h and spectating == plr then
+				workspace.CurrentCamera.CameraSubject = h
+			end
+		end)
+		refreshRows()
+	end
+
+	-- Kendimiz doğunca kamera sıfırlanır, izlemeye devam et
+	track(LocalPlayer.CharacterAdded:Connect(function()
+		if spectating then
+			task.wait(0.3)
+			local h = spectating and getHumanoid(spectating)
+			if h then
+				workspace.CurrentCamera.CameraSubject = h
+			end
+		end
+	end))
+
+	-- ---------- TELEPORT ----------
+	local function teleportTo(plr)
+		local myChar, tChar = LocalPlayer.Character, plr.Character
+		local myRoot = myChar and myChar:FindFirstChild("HumanoidRootPart")
+		local tRoot = tChar and tChar:FindFirstChild("HumanoidRootPart")
+		if myRoot and tRoot then
+			myRoot.CFrame = tRoot.CFrame * CFrame.new(0, 0, 3)
+			notify("Teleport", plr.DisplayName .. " oyuncusuna ışınlandın.", THEME.Green)
+		else
+			notify("Teleport başarısız", "Karakter bulunamadı.", THEME.Red)
+		end
+	end
+
+	-- ---------- OYUNCU DETAYI ----------
+	local openDetail, closeDetail, detailPlayer
+	do
+		local DETAIL_POS, DETAIL_SIZE = UDim2.fromOffset(20, 110), UDim2.new(1, -40, 1, -122)
+		local contentFader = createFader(content)
+		local current = nil -- { Player, Frame, Fader, Busy, Conn }
+
+		local function getRoot(plr)
+			local char = plr.Character
+			return char and char:FindFirstChild("HumanoidRootPart")
+		end
+
+		-- Karakterin kopyası; oyunda karakter yoksa Roblox'tan avatarı çekilir
+		-- original = true: oyundaki karakter yerine oyuncunun kendi Roblox avatarı
+		local function createAvatar(plr, original)
+			local char = not original and plr.Character
+			local model, idleId
+			if char then
+				local animate = char:FindFirstChild("Animate")
+				local idle = animate and animate:FindFirstChild("idle")
+				local anim = idle and idle:FindFirstChildOfClass("Animation")
+				idleId = anim and anim.AnimationId
+				local old = char.Archivable
+				char.Archivable = true
+				model = char:Clone()
+				char.Archivable = old
+			end
+			if not model or not model:FindFirstChildWhichIsA("BasePart", true) then
+				model = Players:CreateHumanoidModelFromUserId(plr.UserId)
+			end
+			if not idleId then
+				local animate = model:FindFirstChild("Animate")
+				local idle = animate and animate:FindFirstChild("idle")
+				local anim = idle and idle:FindFirstChildOfClass("Animation")
+				idleId = anim and anim.AnimationId
+			end
+			local root = model:FindFirstChild("HumanoidRootPart")
+			for _, d in ipairs(model:GetDescendants()) do
+				if
+					d:IsA("LuaSourceContainer")
+					or d:IsA("Highlight")
+					or d:IsA("ForceField")
+					or d:IsA("Sound")
+					or d:IsA("BillboardGui")
+					or d:IsA("Tool")
+				then
+					d:Destroy()
+				elseif d:IsA("BasePart") then
+					d.Anchored = root == nil or d == root
+				end
+			end
+			local hum = model:FindFirstChildOfClass("Humanoid")
+			if hum then
+				hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+			end
+			return model, hum, idleId
+		end
+
+		-- 3D görüntüleyici: kendi döner, parmakla/fareyle çevrilir
+		local function buildViewport(parent, plr, state)
+			local viewport = new("ViewportFrame", {
+				Parent = parent,
+				Position = UDim2.fromOffset(6, 6),
+				Size = UDim2.new(1, -12, 1, -66),
+				BackgroundTransparency = 1,
+				Ambient = Color3.fromRGB(190, 190, 198),
+				LightColor = WHITE,
+				LightDirection = Vector3.new(0.5, -0.8, 1),
+				ZIndex = 3,
+			})
+			local fallback = new("ImageLabel", {
+				Parent = parent,
+				Position = UDim2.fromOffset(6, 6),
+				Size = UDim2.new(1, -12, 1, -66),
+				BackgroundTransparency = 1,
+				ScaleType = Enum.ScaleType.Fit,
+				Image = "",
+				ZIndex = 2,
+			})
+			local grab = new("TextButton", {
+				Parent = parent,
+				Size = UDim2.new(1, 0, 1, -60),
+				BackgroundTransparency = 1,
+				AutoButtonColor = false,
+				Text = "",
+				ZIndex = 4,
+			})
+
+			local camera = new("Camera", { Parent = viewport, FieldOfView = 30 })
+			viewport.CurrentCamera = camera
+			local ready, center, distance = false, nil, 12
+			local angle, spin = 0.9, -2.2 -- hızlı bir dönüşle sahneye girer
+			local held, lastX = nil, 0
+
+			grab.InputBegan:Connect(function(input)
+				if isPress(input) then
+					held, lastX = input, input.Position.X
+				end
+			end)
+			local moveConn = UserInputService.InputChanged:Connect(function(input)
+				if held and (input == held or input.UserInputType == Enum.UserInputType.MouseMovement) then
+					local dx = input.Position.X - lastX
+					lastX = input.Position.X
+					angle += dx * 0.012
+					spin = math.clamp(dx * 0.5, -9, 9)
+				end
+			end)
+			local endConn = UserInputService.InputEnded:Connect(function(input)
+				if input == held or input.UserInputType == Enum.UserInputType.MouseButton1 then
+					held = nil
+				end
+			end)
+			local stepConn = RunService.RenderStepped:Connect(function(dt)
+				if not ready or not holder.Visible then
+					return
+				end
+				if not held then
+					-- Fırlatınca savrulur, sonra yavaş dönüşe geri döner
+					spin = spin + (0.45 - spin) * math.min(1, dt * 2)
+					angle += spin * dt
+				end
+				local eye = center + Vector3.new(math.sin(angle) * distance, distance * 0.07, -math.cos(angle) * distance)
+				camera.CFrame = CFrame.lookAt(eye, center)
+			end)
+			table.insert(state.Conns, moveConn)
+			table.insert(state.Conns, endConn)
+			table.insert(state.Conns, stepConn)
+
+			local world = nil
+			local loadToken = 0
+			local function load(original)
+				loadToken += 1
+				local token = loadToken
+				ready = false
+				fallback.Image = ""
+				if world then
+					world:Destroy()
+					world = nil
+				end
+				local ok, model, hum, idleId = pcall(createAvatar, plr, original)
+				if current ~= state or loadToken ~= token then
+					if ok and model then
+						model:Destroy()
+					end
+					return
+				end
+				if ok and model then
+					ok = pcall(function()
+						world = new("WorldModel", { Parent = viewport })
+						model:PivotTo(CFrame.new(0, 0, 0))
+						model.Parent = world
+						local box, size = model:GetBoundingBox()
+						center = box.Position
+						distance = math.max(size.Y, size.X, 4) * 0.5 / math.tan(math.rad(15)) * 1.18
+					end)
+					ready = ok
+					-- Karakter donuk durmasın: bekleme animasyonu
+					pcall(function()
+						local animator = hum:FindFirstChildOfClass("Animator") or new("Animator", { Parent = hum })
+						local track3d = animator:LoadAnimation(new("Animation", { AnimationId = idleId }))
+						track3d.Looped = true
+						track3d:Play()
+					end)
+				end
+				if not ready then -- 3D olmadıysa düz avatar görseli
+					local okImg, img = pcall(function()
+						return Players:GetUserThumbnailAsync(
+							plr.UserId,
+							Enum.ThumbnailType.AvatarThumbnail,
+							Enum.ThumbnailSize.Size420x420
+						)
+					end)
+					if okImg and loadToken == token then
+						fallback.Image = img
+					end
+				end
+			end
+			task.spawn(load, false)
+
+			-- Sol üstteki yuvarlak buton: oyundaki karakter <-> orijinal Roblox avatarı
+			local showingOriginal = false
+			local swap = new("TextButton", {
+				Parent = parent,
+				Name = "OrijinalAvatar",
+				AnchorPoint = Vector2.new(0.5, 0.5), -- basınca ortasından küçülsün
+				Position = UDim2.fromOffset(30, 30),
+				Size = UDim2.fromOffset(36, 36),
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = 0.25,
+				AutoButtonColor = false,
+				Text = "",
+				ZIndex = 6,
+			}, { round(), glassEdge(0, 1.4) })
+			hub.pressable(swap)
+			-- Roblox logosu: eğik kare ve ortasında küçük delik
+			local logo = new("Frame", {
+				Parent = swap,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromOffset(16, 16),
+				Rotation = 15,
+				BackgroundColor3 = THEME.Text,
+				ZIndex = 7,
+			}, { corner(3) })
+			local hole = new("Frame", {
+				Parent = logo,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromOffset(5, 5),
+				BackgroundColor3 = WHITE,
+				ZIndex = 8,
+			})
+			swap.MouseButton1Click:Connect(function()
+				showingOriginal = not showingOriginal
+				tween(swap, 0.25, {
+					BackgroundColor3 = showingOriginal and THEME.Primary or WHITE,
+					BackgroundTransparency = showingOriginal and 0 or 0.25,
+				})
+				tween(logo, 0.25, { BackgroundColor3 = showingOriginal and WHITE or THEME.Text })
+				tween(hole, 0.25, { BackgroundColor3 = showingOriginal and THEME.Primary or WHITE })
+				tween(logo, 0.5, { Rotation = showingOriginal and 105 or 15 }, Enum.EasingStyle.Back)
+				hub.notify(
+					plr.DisplayName,
+					showingOriginal and "Orijinal Roblox avatarı gösteriliyor." or "Oyundaki karakter gösteriliyor."
+				)
+				spin = -2.2 -- yeni avatar hızlı bir dönüşle gelsin
+				task.spawn(load, showingOriginal)
+			end)
+		end
+
+		-- Bilgi kutuları: { başlık, değeri döndüren fonksiyon }
+		local function getStats(plr)
+			local stats = {
+				{ "Kullanıcı ID", function()
+					return tostring(plr.UserId)
+				end },
+				{ "Hesap yaşı", function()
+					local days = plr.AccountAge
+					return days >= 365 and string.format("%.1f yıl", days / 365) or days .. " gün"
+				end },
+				{ "Hesap açılışı", function()
+					return os.date("%d.%m.%Y", os.time() - plr.AccountAge * 86400)
+				end },
+				{ "Uzaklık", function()
+					local a, b = getRoot(LocalPlayer), getRoot(plr)
+					return math.floor((a.Position - b.Position).Magnitude + 0.5) .. " stud"
+				end },
+				{ "Hız", function()
+					return math.floor(getRoot(plr).AssemblyLinearVelocity.Magnitude + 0.5) .. " stud/sn"
+				end },
+				{ "Elindeki eşya", function()
+					local tool = plr.Character:FindFirstChildOfClass("Tool")
+					return tool and tool.Name or "Boş"
+				end },
+				{ "Takım", function()
+					return plr.Team and plr.Team.Name or "Yok"
+				end },
+				{ "Avatar tipi", function()
+					return getHumanoid(plr).RigType.Name
+				end },
+
+			}
+			-- Oyunun skor tablosu (para, level, kill...)
+			local board = plr:FindFirstChild("leaderstats")
+			if board then
+				for _, v in ipairs(board:GetChildren()) do
+					if v:IsA("ValueBase") and not table.find(HIDDEN_STATS, v.Name:lower()) then
+						table.insert(stats, { v.Name, function()
+							return tostring(v.Value)
+						end })
+					end
+				end
+			end
+			return stats
+		end
+
+		local function buildBody(plr, state)
+			local body = new("Frame", {
+				Parent = state.Frame,
+				Size = UDim2.fromScale(1, 1),
+				BackgroundTransparency = 1,
+			})
+
+			-- Sol: 3D avatar + can çubuğu
+			local left = new("Frame", {
+				Parent = body,
+				Position = UDim2.fromOffset(10, 10),
+				Size = UDim2.new(0, 208, 1, -20),
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = 0.6,
+			}, { corner(18), glassEdge(0.1, 1) })
+			new("Frame", { -- zemindeki gölge
+				Parent = left,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.new(0.5, 0, 1, -72),
+				Size = UDim2.fromOffset(116, 16),
+				BackgroundColor3 = BLACK,
+				BackgroundTransparency = 0.88,
+			}, { round() })
+			buildViewport(left, plr, state)
+
+			label({
+				Parent = left,
+				Position = UDim2.new(0, 14, 1, -48),
+				Size = UDim2.new(0.5, -14, 0, 18),
+				Text = "Can",
+				TextSize = 13,
+				Font = THEME.FontBold,
+				TextColor3 = THEME.SubText,
+				ZIndex = 3,
+			})
+			local healthText = label({
+				Parent = left,
+				AnchorPoint = Vector2.new(1, 0),
+				Position = UDim2.new(1, -14, 1, -48),
+				Size = UDim2.new(0.6, 0, 0, 18),
+				Text = "-",
+				TextSize = 13,
+				Font = THEME.FontBold,
+				TextXAlignment = Enum.TextXAlignment.Right,
+				ZIndex = 3,
+			})
+			local healthBar = new("Frame", {
+				Parent = left,
+				Position = UDim2.new(0, 14, 1, -26),
+				Size = UDim2.new(1, -28, 0, 8),
+				BackgroundColor3 = BLACK,
+				BackgroundTransparency = 0.88,
+				ZIndex = 3,
+			}, { round() })
+			local healthFill = new("Frame", {
+				Parent = healthBar,
+				Size = UDim2.fromScale(0, 1),
+				BackgroundColor3 = THEME.Green,
+			}, { round() })
+
+			-- Sağ: isim, etiketler, bilgi kutuları, butonlar
+			local right = new("Frame", {
+				Parent = body,
+				Position = UDim2.fromOffset(232, 12),
+				Size = UDim2.new(1, -244, 1, -22),
+				BackgroundTransparency = 1,
+			})
+			label({
+				Parent = right,
+				Size = UDim2.new(1, -80, 0, 28),
+				Text = plr.DisplayName,
+				TextSize = 26,
+				Font = THEME.FontBold,
+			})
+			label({
+				Parent = right,
+				Position = UDim2.fromOffset(0, 28),
+				Size = UDim2.new(1, -80, 0, 18),
+				Text = "@" .. plr.Name,
+				TextSize = 15,
+				TextColor3 = THEME.SubText,
+			})
+			local back = pillButton(right, "Geri", "tint", 66, 1)
+			back.AnchorPoint = Vector2.new(1, 0)
+			back.Position = UDim2.fromScale(1, 0)
+			back.MouseButton1Click:Connect(function()
+				closeDetail()
+			end)
+
+			local tags = new("Frame", {
+				Parent = right,
+				Position = UDim2.fromOffset(0, 52),
+				Size = UDim2.new(1, 0, 0, 22),
+				BackgroundTransparency = 1,
+			}, { list(6, Enum.FillDirection.Horizontal) })
+			local premium = plr.MembershipType == Enum.MembershipType.Premium
+			chip(tags, premium and "Premium" or "Standart", premium and THEME.Gold or THEME.SubText, 1)
+			if plr.AccountAge < 30 then
+				chip(tags, "Yeni hesap", THEME.Orange, 2)
+			end
+			if plr.UserId == game.CreatorId and game.CreatorType == Enum.CreatorType.User then
+				chip(tags, "Oyunun sahibi", THEME.Red, 3)
+			end
+			local friendChip = chip(tags, "Arkadaşın", THEME.Green, 4)
+			friendChip.Visible = false
+			task.spawn(function()
+				local ok, isFriend = pcall(function()
+					return LocalPlayer:IsFriendsWith(plr.UserId)
+				end)
+				friendChip.Visible = ok and isFriend == true
+			end)
+
+			local scroll = new("ScrollingFrame", {
+				Parent = right,
+				Position = UDim2.fromOffset(0, 82),
+				Size = UDim2.new(1, 0, 1, -124),
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				ScrollBarThickness = 3,
+				ScrollBarImageColor3 = BLACK,
+				ScrollBarImageTransparency = 0.75,
+				CanvasSize = UDim2.new(),
+				AutomaticCanvasSize = Enum.AutomaticSize.Y,
+				ScrollingDirection = Enum.ScrollingDirection.Y,
+			}, {
+				padding(2, 4, 2, 6),
+				new("UIGridLayout", {
+					CellSize = UDim2.new(1 / 3, -6, 0, 54),
+					CellPadding = UDim2.fromOffset(8, 8),
+					SortOrder = Enum.SortOrder.LayoutOrder,
+				}),
+			})
+			local tiles = {}
+			for i, stat in ipairs(getStats(plr)) do
+				local tile = new("Frame", {
+					Parent = scroll,
+					LayoutOrder = i,
+					BackgroundColor3 = WHITE,
+					BackgroundTransparency = 0.55,
+				}, { corner(14), glassEdge(0.1, 1) })
+				label({
+					Parent = tile,
+					Position = UDim2.fromOffset(11, 8),
+					Size = UDim2.new(1, -18, 0, 16),
+					Text = stat[1],
+					TextSize = 12,
+					Font = THEME.FontMedium,
+					TextColor3 = THEME.SubText,
+				})
+				tiles[i] = {
+					Get = stat[2],
+					Label = label({
+						Parent = tile,
+						Position = UDim2.fromOffset(11, 25),
+						Size = UDim2.new(1, -18, 0, 20),
+						Text = "-",
+						TextSize = 16,
+						Font = THEME.FontBold,
+					}),
+				}
+			end
+
+			local actions = new("Frame", {
+				Parent = right,
+				Position = UDim2.new(0, 0, 1, -32),
+				Size = UDim2.new(1, 0, 0, 32),
+				BackgroundTransparency = 1,
+			}, { list(8, Enum.FillDirection.Horizontal) })
+			local specBtn = pillButton(actions, "İzle", "glass", 86, 1)
+			local tpBtn = pillButton(actions, "Işınlan", "tint", 86, 2)
+			local espBtn = pillButton(actions, "ESP aç", "tint", 86, 3)
+			local copyBtn = pillButton(actions, "ID kopyala", "tint", 92, 4)
+
+			local function update()
+				for _, tile in ipairs(tiles) do
+					local ok, value = pcall(tile.Get)
+					local text = ok and tostring(value) or "-"
+					if tile.Label.Text ~= text then
+						tile.Label.Text = text
+					end
+				end
+				local hum = getHumanoid(plr)
+				local health, max = hum and hum.Health or 0, hum and hum.MaxHealth or 100
+				local ratio = max > 0 and math.clamp(health / max, 0, 1) or 0
+				healthText.Text = hum and math.floor(health + 0.5) .. " / " .. math.floor(max + 0.5) or "-"
+				tween(healthFill, 0.35, {
+					Size = UDim2.fromScale(ratio, 1),
+					BackgroundColor3 = ratio > 0.5 and THEME.Green or ratio > 0.25 and THEME.Orange or THEME.Red,
+				})
+				specBtn.Text = spectating == plr and "Durdur" or "İzle"
+				espBtn.Text = espEnabled[plr] and "ESP kapat" or "ESP aç"
+			end
+
+			specBtn.MouseButton1Click:Connect(function()
+				if spectating == plr then
+					stopSpectate()
+					notify("İzleme durdu", "Kamera sana geri döndü.")
+				else
+					startSpectate(plr)
+				end
+				update()
+			end)
+			tpBtn.MouseButton1Click:Connect(function()
+				teleportTo(plr)
+			end)
+			espBtn.MouseButton1Click:Connect(function()
+				if rows[plr] then
+					rows[plr].SetEsp(not espEnabled[plr]) -- listedeki anahtar da değişsin
+				end
+				update()
+			end)
+			copyBtn.MouseButton1Click:Connect(function()
+				local ok = pcall(function()
+					local copy = setclipboard or toclipboard
+					copy(tostring(plr.UserId))
+				end)
+				if ok then
+					notify("ID kopyalandı", plr.DisplayName .. ": " .. plr.UserId, THEME.Green)
+				else
+					notify("Kopyalanamadı", "Bu ortam panoya yazmayı desteklemiyor.", THEME.Red)
+				end
+			end)
+
+			update()
+			task.spawn(function()
+				while current == state and state.Frame.Parent do
+					if holder.Visible then
+						update()
+					end
+					task.wait(0.25)
+				end
+			end)
+			return body
+		end
+
+		-- Satırın panel içindeki yeri: kart buradan büyür ve buraya küçülür
+		local function rowRect(plr)
+			local scale = viewportScale.Scale
+			local row = rows[plr] and rows[plr].Frame
+			if row then
+				local p, size = row.AbsolutePosition - main.AbsolutePosition, row.AbsoluteSize
+				local y = math.clamp(p.Y / scale, 110, WIN_H - 80)
+				return UDim2.fromOffset(p.X / scale, y), UDim2.fromOffset(size.X / scale, size.Y / scale)
+			end
+			return UDim2.fromOffset(WIN_W / 2 - 150, 240), UDim2.fromOffset(300, 66)
+		end
+
+		local function restoreContent(time)
+			content.Visible = true
+			local snap = contentFader.show(time)
+			if time == 0 then
+				contentFader.clear(snap)
+			else
+				task.delay(time + 0.05, function()
+					if not swipe.Locked then
+						contentFader.clear(snap)
+					end
+				end)
+			end
+		end
+
+		function openDetail(plr)
+			if swipe.Locked or not rows[plr] then
+				return
+			end
+			swipe.Locked = true
+			local startPos, startSize = rowRect(plr)
+			local state = { Player = plr, Conns = {}, Busy = true }
+			current = state
+			state.Frame = new("Frame", {
+				Parent = main,
+				Position = startPos,
+				Size = startSize,
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = THEME.CardTransparency,
+				ZIndex = 4,
+			}, { corner(24), glassEdge(0, 1.4), glassFill() })
+
+			contentFader.hide(0.18)
+			task.delay(0.2, function()
+				if current == state then
+					content.Visible = false
+				end
+			end)
+			tween(state.Frame, 0.55, { Position = DETAIL_POS, Size = DETAIL_SIZE }, Enum.EasingStyle.Back)
+			jelly.H.V = jelly.H.V + 120
+
+			local body = buildBody(plr, state)
+			state.Fader = createFader(body)
+			state.Fader.hide(0)
+			task.delay(0.22, function()
+				if current == state then
+					state.Fader.show(0.3)
+				end
+			end)
+			task.delay(0.6, function()
+				state.Busy = false
+			end)
+		end
+
+		-- instant: animasyonsuz kapat; onlyBusy: sadece açılışı yarım kaldıysa kapat
+		function closeDetail(instant, onlyBusy)
+			local state = current
+			if onlyBusy then
+				if state and not state.Busy then
+					return
+				end
+				instant = true
+			end
+			if not state then
+				if instant and not swipe.Locked then
+					restoreContent(0) -- kapanma animasyonu sürüyorsa tamamla
+				end
+				return
+			end
+			current = nil
+			swipe.Locked = false
+			for _, c in ipairs(state.Conns) do
+				c:Disconnect()
+			end
+			if instant then
+				state.Frame:Destroy()
+				restoreContent(0)
+				return
+			end
+			state.Fader.hide(0.12)
+			local goalPos, goalSize = rowRect(state.Player)
+			task.delay(0.06, function()
+				tween(state.Frame, 0.36, { Position = goalPos, Size = goalSize })
+			end)
+			restoreContent(0.35)
+			task.delay(0.26, function()
+				tween(state.Frame, 0.14, { BackgroundTransparency = 1 })
+			end)
+			task.delay(0.42, function()
+				state.Frame:Destroy()
+			end)
+		end
+
+		detailPlayer = function()
+			return current and current.Player
+		end
+	end
+
+	-- ---------- SATIRLAR ----------
+	local function applySearch()
+		local q = searchBox.Text:lower()
+		local visible = 0
+		for _, r in pairs(rows) do
+			local show = q == "" or r.Search:find(q, 1, true) ~= nil
+			r.Frame.Visible = show
+			if show then
+				visible += 1
+			end
+		end
+		countLabel.Text = #Players:GetPlayers() .. " oyuncu"
+		emptyLabel.Text = q == "" and "Sunucuda başka oyuncu yok" or "Sonuç bulunamadı"
+		emptyLabel.Visible = visible == 0
+	end
+	searchBox:GetPropertyChangedSignal("Text"):Connect(applySearch)
+
+	local function createRow(plr)
+		if plr == LocalPlayer or rows[plr] then
+			return
+		end
+
+		local row = new("Frame", {
+			Parent = playerList,
+			Name = plr.DisplayName:lower() .. "_" .. plr.UserId, -- alfabetik sıralama
+			Size = UDim2.new(1, 0, 0, 66),
+			BackgroundColor3 = WHITE,
+			BackgroundTransparency = THEME.CardTransparency,
+			ZIndex = 2,
+		}, { corner(20), glassEdge(), glassFill() })
+
+		local avatar = new("ImageLabel", {
+			Parent = row,
+			Position = UDim2.fromOffset(12, 11),
+			Size = UDim2.fromOffset(44, 44),
+			BackgroundColor3 = Color3.fromRGB(232, 232, 238),
+			Image = "",
+			ZIndex = 3,
+		}, { round(), stroke(WHITE, 0, 2) })
+		task.spawn(function()
+			avatar.Image = getHeadshot(plr.UserId)
+		end)
+
+		label({
+			Parent = row,
+			Position = UDim2.fromOffset(68, 13),
+			Size = UDim2.new(1, -340, 0, 20),
+			Text = plr.DisplayName,
+			TextSize = 16,
+			Font = THEME.FontBold,
+			ZIndex = 3,
+		})
+		label({
+			Parent = row,
+			Position = UDim2.fromOffset(68, 33),
+			Size = UDim2.new(1, -340, 0, 18),
+			Text = "@" .. plr.Name,
+			TextSize = 14,
+			TextColor3 = THEME.SubText,
+			ZIndex = 3,
+		})
+
+		local right = new("Frame", {
+			Parent = row,
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, -12, 0.5, 0),
+			Size = UDim2.fromOffset(260, 32),
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		}, {
+			new("UIListLayout", {
+				FillDirection = Enum.FillDirection.Horizontal,
+				HorizontalAlignment = Enum.HorizontalAlignment.Right,
+				VerticalAlignment = Enum.VerticalAlignment.Center,
+				Padding = UDim.new(0, 8),
+				SortOrder = Enum.SortOrder.LayoutOrder,
+			}),
+		})
+
+		-- Satırın boş yerine basınca detay açılır
+		local hit = new("TextButton", {
+			Parent = row,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			AutoButtonColor = false,
+			Text = "",
+			Name = "OpenDetail",
+			ZIndex = 2,
+		})
+		hit.MouseButton1Click:Connect(function()
+			openDetail(plr)
+		end)
+
+		local specBtn = pillButton(right, "İzle", "glass", 86, 1)
+		local tpBtn = pillButton(right, "TP", "tint", 50, 2)
+		label({
+			Parent = right,
+			LayoutOrder = 3,
+			Size = UDim2.fromOffset(30, 32),
+			Text = "ESP",
+			TextSize = 13,
+			Font = THEME.FontBold,
+			TextColor3 = THEME.SubText,
+			TextXAlignment = Enum.TextXAlignment.Right,
+			ZIndex = 3,
+		})
+		local setEspSwitch = makeSwitch(right, false, function(on)
+			setESP(plr, on)
+			notify("ESP " .. (on and "açıldı" or "kapandı"), plr.DisplayName .. " (@" .. plr.Name .. ")", on and THEME.Green or THEME.Red)
+		end, 4)
+
+		local function updateSpec()
+			local active = spectating == plr
+			specBtn.Text = active and "Durdur" or "İzle"
+		end
+
+		specBtn.MouseButton1Click:Connect(function()
+			if spectating == plr then
+				stopSpectate()
+				notify("İzleme durdu", "Kamera sana geri döndü.")
+			else
+				startSpectate(plr)
+			end
+		end)
+		tpBtn.MouseButton1Click:Connect(function()
+			teleportTo(plr)
+		end)
+
+		-- Giriş animasyonu
+		local sc = new("UIScale", { Parent = row, Scale = 0.9 })
+		tween(sc, 0.45, { Scale = 1 }, Enum.EasingStyle.Back)
+		hit.MouseEnter:Connect(function()
+			tween(sc, 0.25, { Scale = 1.012 })
+		end)
+		hit.MouseLeave:Connect(function()
+			tween(sc, 0.25, { Scale = 1 })
+		end)
+		hit.MouseButton1Down:Connect(function()
+			tween(sc, 0.1, { Scale = 0.98 })
+		end)
+
+		rows[plr] = {
+			Frame = row,
+			UpdateSpec = updateSpec,
+			SetEsp = setEspSwitch,
+			Search = (plr.DisplayName .. " " .. plr.Name):lower(),
+		}
+		applySearch()
+	end
+
+	local function removeRow(plr)
+		if detailPlayer() == plr then
+			closeDetail()
+			notify("Oyuncu ayrıldı", plr.DisplayName .. " oyundan çıktı.", THEME.Orange)
+		end
+		if spectating == plr then
+			stopSpectate()
+		end
+		setESP(plr, false)
+		if rows[plr] then
+			rows[plr].Frame:Destroy()
+			rows[plr] = nil
+		end
+		applySearch()
+	end
+
+	for _, plr in ipairs(Players:GetPlayers()) do
+		createRow(plr)
+	end
+	applySearch()
+
+	track(Players.PlayerAdded:Connect(createRow))
+	track(Players.PlayerRemoving:Connect(function(plr)
+		removeRow(plr)
+		task.defer(applySearch) -- ayrılan oyuncu listeden bu an sonra düşer
+	end))
+
+	-- Panelin kullandıkları: sekme değişince / panel kapanınca detayı, hub kapanınca her şeyi topla
+	hub.CloseDetail = closeDetail
+	hub.onClose(function()
+		closeDetail(true)
+		if spectating then
+			stopSpectate()
+		end
+		for _, plr in ipairs(Players:GetPlayers()) do
+			setESP(plr, false)
+		end
+	end)
+end
