@@ -1,1 +1,807 @@
-local _a={{Name=string.char(84,101,97,109,32,69,83,80),Description=string.char(79,121,117,110,99,117,108,97,114,196,177,32,116,97,107,196,177,109,32,114,101,110,103,105,110,100,101,44,32,100,117,118,97,114,32,97,114,107,97,115,196,177,110,100,97,110,32,103,195,182,115,116,101,114,105,114,46),Image="",Icon=string.char(240,159,145,165),Colors={Color3.fromRGB(252,252,254),Color3.fromRGB(196,200,212)},Once=true,Script=(string.char(108,111,97,100,115,116,114,105,110,103,40,103,97,109,101,58,72,116,116,112,71,101,116,40,34,104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,69,110,101,115,48)..string.char(51,50,51,50,47,69,110,101,115,72,117,98,47,109,97,105,110,47,69,78,69,83,37,50,48,72,85,66,37,50,48,45,37,50,48,84,101,97,109,69,83,80,46,108,117,97,34,41,41,40,41)),},{Name=string.char(65,105,109,98,111,116),Description=string.char(78,105,197,159,97,110,196,177,32,101,110,32,121,97,107,196,177,110,32,111,121,117,110,99,117,121,97,32,107,105,108,105,116,108,101,114,46),Image="",Icon=string.char(240,159,142,175),Colors={Color3.fromRGB(78,78,86),Color3.fromRGB(18,18,20)},Once=true,Script=(string.char(108,111,97,100,115,116,114,105,110,103,40,103,97,109,101,58,72,116,116,112,71,101,116,40,34,104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,69,110,101,115,48)..string.char(51,50,51,50,47,69,110,101,115,72,117,98,47,109,97,105,110,47,69,78,69,83,37,50,48,72,85,66,37,50,48,45,37,50,48,65,105,109,98,111,116,46,108,117,97,34,41,41,40,41)),},}return function(_b,_c)_b.scriptPage(_c,string.char(72,69,82,32,79,89,85,78,68,65,32,195,135,65,76,73,197,158,73,82),_a)end
+-- ENES HUB - UNIVERSAL sekmesi (Panel.lua yükler, tek başına çalıştırılmaz)
+
+-- Yeni kart eklemek için listeden bir parçayı kopyalayıp değiştirmen yeterli:
+--   Name, Description  karttaki yazılar
+--   Image              banner resmi ("rbxassetid://..."), boşsa Icon + Colors kullanılır
+--   Tag                sol üst etiket (istemiyorsan satırı sil)
+--   Once               true ise aynı oyunda ikinci kez çalıştırılmaz
+--   Script             çalıştırılacak kod, örn: [[loadstring(game:HttpGet("https://..."))()]]
+--   Settings           AYARLAR tablosundaki isim; Execute'un soluna ayarlar butonu ekler
+local SCRIPTS = {
+	{
+		Name = "Team ESP",
+		Description = "Oyuncuları takım renginde, duvar arkasından gösterir.",
+		Image = "",
+		Icon = "👥",
+		Colors = { Color3.fromRGB(252, 252, 254), Color3.fromRGB(196, 200, 212) },
+		Once = true,
+		Settings = "ESP",
+		Script = [[loadstring(game:HttpGet("https://raw.githubusercontent.com/Enes03232/EnesHub/main/ENES%20HUB%20-%20TeamESP.lua"))()]],
+	},
+	{
+		Name = "Aimbot",
+		Description = "Nişanı en yakın oyuncuya kilitler.",
+		Image = "",
+		Icon = "🎯",
+		Colors = { Color3.fromRGB(78, 78, 86), Color3.fromRGB(18, 18, 20) },
+		Once = true,
+		Settings = "Aimbot",
+		Script = [[loadstring(game:HttpGet("https://raw.githubusercontent.com/Enes03232/EnesHub/main/ENES%20HUB%20-%20Aimbot.lua"))()]],
+	},
+}
+
+------------------------------------------------------------------------
+-- AYARLAR
+------------------------------------------------------------------------
+-- Scriptler bu değerleri her karede getgenv().EnesHubSettings içinden okur,
+-- yani ayar değişince script yeniden açılmadan hemen uygulanır.
+-- Tuşlar Enum adıyla saklanır (ör. "Z", "MouseButton2").
+local DEFAULTS = {
+	ESP = {
+		Enabled = false,
+		Key = "Z",
+		Visibility = 55, -- %
+		MaxRange = 500, -- stud
+		Snapline = false,
+		TeamColorSnapline = true,
+		Name = false,
+		Distance = false,
+		TeamFilter = false,
+		Teams = {}, -- [takım adı] = true
+	},
+	Aimbot = {
+		Enabled = false,
+		Key = "X",
+		LockKey = "MouseButton2",
+		LockDistance = 300, -- stud
+		TargetPart = "Head",
+		TeamFilter = false,
+		Teams = {},
+	},
+}
+
+local PARTS = {
+	{ "Head", "Kafa" },
+	{ "Torso", "Gövde" },
+	{ "LeftArm", "Sol Kol" },
+	{ "RightArm", "Sağ Kol" },
+	{ "LeftLeg", "Sol Bacak" },
+	{ "RightLeg", "Sağ Bacak" },
+}
+
+-- Her satır: { Type, Key, Title, Desc, ... }
+local LAYOUT = {
+	ESP = {
+		Title = "ESP Ayarları",
+		{ "switch", "Enabled", "ESP", "Tüm ESP sistemini açar veya kapatır." },
+		{ "key", "Key", "ESP Tuşu", "Bu tuşla ESP açılıp kapanır." },
+		{ "slider", "Visibility", "Görünürlük", "Highlight ve çizgilerin ne kadar belirgin olacağı.", 0, 100, "%" },
+		{ "slider", "MaxRange", "Görüntüleme Mesafesi", "Sadece bu mesafe içindeki oyuncuları gösterir.", 50, 2000, " stud" },
+		{ "switch", "Snapline", "Snapline", "Ekranın alt ortasından oyuncuya çizgi çizer." },
+		{ "switch", "TeamColorSnapline", "Takım Rengi Snapline", "Çizgi rengini oyuncunun takım rengi yapar." },
+		{ "switch", "Name", "İsim ESP", "Oyuncunun ismini üzerinde gösterir." },
+		{ "switch", "Distance", "Mesafe ESP", "Oyuncuya olan mesafeyi gösterir." },
+		{ "switch", "TeamFilter", "Takım Filtresi", "Sadece seçili takımlardaki oyuncuları gösterir." },
+		{ "teams", "Teams", "Gösterilecek Takımlar" },
+	},
+	Aimbot = {
+		Title = "Aimbot Ayarları",
+		{ "switch", "Enabled", "Aimbot", "Oyuncu hedefleme sistemini açar veya kapatır." },
+		{ "key", "Key", "Aimbot Tuşu", "Bu tuşla aimbot açılıp kapanır." },
+		{ "key", "LockKey", "Kilitlenme Tuşu", "Basılı tutunca hedefe kilitlenir.", true },
+		{ "slider", "LockDistance", "Kilitlenme Mesafesi", "Aimbot'un en fazla hedefleyeceği mesafe.", 0, 1000, " stud" },
+		{ "parts", "TargetPart", "Hedef Bölgesi", "Nişanın kilitleneceği vücut bölgesi." },
+		{ "switch", "TeamFilter", "Takım Filtresi", "Sadece seçili takımlardaki oyuncuları hedefler." },
+		{ "teams", "Teams", "Hedef Takımlar" },
+	},
+}
+
+local SAVE_FILE = "EnesHUB/Ayarlar.json"
+
+return function(hub, page)
+	local new, label, corner, round, stroke = hub.new, hub.label, hub.corner, hub.round, hub.stroke
+	local glassEdge, glassFill, padding, tween = hub.glassEdge, hub.glassFill, hub.padding, hub.tween
+	local pressable, isPress, track, makeSwitch = hub.pressable, hub.isPress, hub.track, hub.makeSwitch
+	local THEME, WHITE, BLACK = hub.THEME, hub.WHITE, hub.BLACK
+	local UserInputService = game:GetService("UserInputService")
+	local HttpService = game:GetService("HttpService")
+	local TeamsService = game:GetService("Teams")
+
+	-- Ayarları ortak tabloya yükle (eksik olanlar varsayılanla dolar)
+	local env = (getgenv and getgenv()) or _G
+	env.EnesHubSettings = env.EnesHubSettings or {}
+	local settings = env.EnesHubSettings
+
+	local saved = {}
+	pcall(function()
+		if isfile and isfile(SAVE_FILE) then
+			saved = HttpService:JSONDecode(readfile(SAVE_FILE))
+		end
+	end)
+	for group, defaults in pairs(DEFAULTS) do
+		settings[group] = settings[group] or {}
+		local s = settings[group]
+		for k, v in pairs(defaults) do
+			if s[k] == nil then
+				local fromFile = nil
+				if type(saved[group]) == "table" then
+					fromFile = saved[group][k]
+				end
+				if k ~= "Enabled" and fromFile ~= nil and type(fromFile) == type(v) then
+					s[k] = fromFile
+				elseif type(v) == "table" then
+					s[k] = {}
+				else
+					s[k] = v
+				end
+			end
+		end
+	end
+
+	local saveQueued = false
+	local function save()
+		if saveQueued or not writefile then
+			return
+		end
+		saveQueued = true
+		task.delay(0.5, function()
+			saveQueued = false
+			pcall(function()
+				if makefolder and isfolder and not isfolder("EnesHUB") then
+					makefolder("EnesHUB")
+				end
+				local out = {}
+				for group in pairs(DEFAULTS) do
+					out[group] = {}
+					for k, v in pairs(settings[group]) do
+						if k ~= "Enabled" then
+							out[group][k] = v
+						end
+					end
+				end
+				writefile(SAVE_FILE, HttpService:JSONEncode(out))
+			end)
+		end)
+	end
+
+	local function keyName(v)
+		if v == "MouseButton1" then
+			return "Sol Tık"
+		elseif v == "MouseButton2" then
+			return "Sağ Tık"
+		end
+		return v
+	end
+
+	--------------------------------------------------------------------
+	-- AYAR EKRANI (içeriğin üstüne aşağıdan kayan cam sayfa)
+	--------------------------------------------------------------------
+	local Z = 20
+	local overlay = new("TextButton", { -- arkadaki kartlara tıklanmasın
+		Parent = hub.content,
+		Name = "AyarEkrani",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = WHITE,
+		BackgroundTransparency = 1,
+		AutoButtonColor = false,
+		Text = "",
+		Visible = false,
+		ZIndex = Z,
+	})
+	local sheet = new("Frame", {
+		Parent = overlay,
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 1, 10),
+		Size = UDim2.new(1, -28, 1, -6),
+		BackgroundColor3 = WHITE,
+		BackgroundTransparency = 0.25,
+		ZIndex = Z,
+	}, { corner(24), glassEdge(0, 1.4) })
+
+	local sheetTitle = label({
+		Parent = sheet,
+		Position = UDim2.fromOffset(20, 12),
+		Size = UDim2.new(1, -140, 0, 30),
+		TextSize = 20,
+		Font = THEME.FontBold,
+		ZIndex = Z + 1,
+	})
+	local doneBtn = new("TextButton", {
+		Parent = sheet,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(1, -58, 0, 27),
+		Size = UDim2.fromOffset(84, 32),
+		BackgroundColor3 = THEME.Primary,
+		AutoButtonColor = false,
+		Text = "Bitti",
+		TextColor3 = WHITE,
+		TextSize = 14,
+		Font = THEME.FontBold,
+		ZIndex = Z + 1,
+	}, { round() })
+	pressable(doneBtn)
+
+	local scroll = new("ScrollingFrame", {
+		Parent = sheet,
+		Position = UDim2.fromOffset(0, 52),
+		Size = UDim2.new(1, 0, 1, -56),
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		ScrollBarThickness = 3,
+		ScrollBarImageColor3 = BLACK,
+		ScrollBarImageTransparency = 0.75,
+		CanvasSize = UDim2.new(),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		ZIndex = Z + 1,
+	}, {
+		padding(4, 14, 14, 14),
+		new("UIListLayout", {
+			Padding = UDim.new(0, 8),
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+			SortOrder = Enum.SortOrder.LayoutOrder,
+		}),
+	})
+
+	-- Açıkken her karede çalışacaklar (ör. tuşla açılan ESP'yi düğmede göstermek)
+	local live = {}
+	local capture = nil -- tuş bekleyen buton
+	local sliding = nil -- sürüklenen kaydırıcı
+
+	local function row(order, height, title, desc)
+		local f = new("Frame", {
+			Parent = scroll,
+			LayoutOrder = order,
+			Size = UDim2.new(1, 0, 0, height),
+			BackgroundColor3 = WHITE,
+			BackgroundTransparency = THEME.CardTransparency,
+			ZIndex = Z + 1,
+		}, { corner(18), glassEdge(), glassFill() })
+		label({
+			Parent = f,
+			Position = UDim2.fromOffset(16, desc and 12 or 0),
+			Size = UDim2.new(1, -190, 0, desc and 20 or height),
+			Text = title,
+			TextSize = 15,
+			Font = THEME.FontBold,
+			ZIndex = Z + 2,
+		})
+		if desc then
+			label({
+				Parent = f,
+				Position = UDim2.fromOffset(16, 32),
+				Size = UDim2.new(1, -150, 0, 30),
+				Text = desc,
+				TextSize = 12,
+				TextColor3 = THEME.SubText,
+				TextWrapped = true,
+				TextYAlignment = Enum.TextYAlignment.Top,
+				ZIndex = Z + 2,
+			})
+		end
+		return f
+	end
+
+	local function glassButton(parent, text, width)
+		local b = new("TextButton", {
+			Parent = parent,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Size = UDim2.fromOffset(width, 32),
+			BackgroundColor3 = WHITE,
+			BackgroundTransparency = 0.3,
+			AutoButtonColor = false,
+			Text = text,
+			TextColor3 = THEME.Text,
+			TextSize = 13,
+			Font = THEME.FontBold,
+			ZIndex = Z + 3,
+		}, { round(), glassEdge(0, 1.4) })
+		pressable(b)
+		return b
+	end
+
+	-- Onay işareti: iki çizgi (✓ karakteri Roblox'ta bozuk çıkabiliyor)
+	local function checkMark(parent)
+		local holder = new("Frame", {
+			Parent = parent,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			ZIndex = Z + 4,
+		})
+		new("Frame", {
+			Parent = holder,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, -4, 0.5, 2),
+			Size = UDim2.fromOffset(7, 2.5),
+			Rotation = 45,
+			BackgroundColor3 = WHITE,
+			BorderSizePixel = 0,
+			ZIndex = Z + 4,
+		}, { round() })
+		new("Frame", {
+			Parent = holder,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 2, 0.5, 0),
+			Size = UDim2.fromOffset(12, 2.5),
+			Rotation = -50,
+			BackgroundColor3 = WHITE,
+			BorderSizePixel = 0,
+			ZIndex = Z + 4,
+		}, { round() })
+		return holder
+	end
+
+	local builders = {}
+
+	function builders.switch(s, item, order)
+		local f = row(order, 70, item[3], item[4])
+		local holder = new("Frame", {
+			Parent = f,
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, -16, 0.5, 0),
+			Size = UDim2.fromOffset(50, 30),
+			BackgroundTransparency = 1,
+			ZIndex = Z + 2,
+		})
+		local shown = s[item[2]]
+		local set = makeSwitch(holder, shown, function(v)
+			shown = v
+			s[item[2]] = v
+			save()
+		end)
+		for _, d in ipairs(holder:GetDescendants()) do
+			if d:IsA("GuiObject") then
+				d.ZIndex = Z + 3
+			end
+		end
+		table.insert(live, function()
+			if s[item[2]] ~= shown then -- tuşla değiştirildiyse düğme de değişsin
+				shown = s[item[2]]
+				set(shown, true)
+			end
+		end)
+	end
+
+	function builders.key(s, item, order)
+		local f = row(order, 70, item[3], item[4])
+		local b = glassButton(f, keyName(s[item[2]]), 120)
+		b.Position = UDim2.new(1, -76, 0.5, 0)
+		b.MouseButton1Click:Connect(function()
+			if capture and capture.Button ~= b then
+				capture.Cancel()
+			end
+			b.Text = "Bir tuşa bas..."
+			env.EnesHubCapturing = true -- scriptler bu sırada kendi tuşlarına tepki vermesin
+			capture = {
+				Button = b,
+				Mouse = item[5],
+				Set = function(v)
+					task.defer(function() env.EnesHubCapturing = false end)
+					s[item[2]] = v
+					b.Text = keyName(v)
+					save()
+				end,
+				Cancel = function()
+					task.defer(function() env.EnesHubCapturing = false end)
+					b.Text = keyName(s[item[2]])
+				end,
+			}
+		end)
+	end
+
+	function builders.slider(s, item, order)
+		local minV, maxV, suffix = item[5], item[6], item[7]
+		local f = row(order, 92, item[3], item[4])
+		local valueLabel = label({
+			Parent = f,
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.new(1, -16, 0, 12),
+			Size = UDim2.fromOffset(110, 20),
+			TextSize = 14,
+			Font = THEME.FontBold,
+			TextXAlignment = Enum.TextXAlignment.Right,
+			ZIndex = Z + 2,
+		})
+		local bar = new("TextButton", {
+			Parent = f,
+			Position = UDim2.new(0, 16, 1, -26),
+			Size = UDim2.new(1, -32, 0, 22),
+			BackgroundTransparency = 1,
+			AutoButtonColor = false,
+			Text = "",
+			ZIndex = Z + 2,
+		})
+		local trackF = new("Frame", {
+			Parent = bar,
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.fromScale(0, 0.5),
+			Size = UDim2.new(1, 0, 0, 6),
+			BackgroundColor3 = BLACK,
+			BackgroundTransparency = 0.88,
+			ZIndex = Z + 2,
+		}, { round() })
+		local fill = new("Frame", {
+			Parent = trackF,
+			Size = UDim2.fromScale(0, 1),
+			BackgroundColor3 = THEME.Primary,
+			ZIndex = Z + 3,
+		}, { round() })
+		local knob = new("Frame", {
+			Parent = bar,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0, 0.5),
+			Size = UDim2.fromOffset(22, 22),
+			BackgroundColor3 = WHITE,
+			ZIndex = Z + 4,
+		}, { round(), stroke(BLACK, 0.85, 1) })
+		local knobScale = new("UIScale", { Parent = knob })
+
+		local function show(v)
+			local a = (v - minV) / (maxV - minV)
+			fill.Size = UDim2.fromScale(a, 1)
+			knob.Position = UDim2.fromScale(a, 0.5)
+			valueLabel.Text = tostring(v) .. suffix
+		end
+		show(s[item[2]])
+
+		local function setFromX(x)
+			local a = math.clamp((x - bar.AbsolutePosition.X) / math.max(1, bar.AbsoluteSize.X), 0, 1)
+			local v = math.floor(minV + (maxV - minV) * a + 0.5)
+			if v ~= s[item[2]] then
+				s[item[2]] = v
+				show(v)
+			end
+		end
+		bar.InputBegan:Connect(function(input)
+			if isPress(input) then
+				sliding = {
+					Input = input,
+					Move = setFromX,
+					Done = function()
+						tween(knobScale, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+						save()
+					end,
+				}
+				tween(knobScale, 0.15, { Scale = 1.2 })
+				setFromX(input.Position.X)
+			end
+		end)
+	end
+
+	function builders.parts(s, item, order)
+		local f = row(order, 150, item[3], item[4])
+		local grid = new("Frame", {
+			Parent = f,
+			Position = UDim2.new(0, 16, 0, 60),
+			Size = UDim2.new(1, -32, 0, 76),
+			BackgroundTransparency = 1,
+			ZIndex = Z + 2,
+		}, {
+			new("UIGridLayout", {
+				CellSize = UDim2.new(1 / 3, -6, 0, 34),
+				CellPadding = UDim2.fromOffset(8, 8),
+				SortOrder = Enum.SortOrder.LayoutOrder,
+			}),
+		})
+		local buttons = {}
+		local function paint()
+			for id, b in pairs(buttons) do
+				local on = s[item[2]] == id
+				tween(b, 0.2, {
+					BackgroundColor3 = on and THEME.Primary or WHITE,
+					BackgroundTransparency = on and 0 or 0.3,
+					TextColor3 = on and WHITE or THEME.Text,
+				})
+			end
+		end
+		for i, p in ipairs(PARTS) do
+			local b = new("TextButton", {
+				Parent = grid,
+				LayoutOrder = i,
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = 0.3,
+				AutoButtonColor = false,
+				Text = p[2],
+				TextColor3 = THEME.Text,
+				TextSize = 13,
+				Font = THEME.FontBold,
+				ZIndex = Z + 3,
+			}, { round(), glassEdge(0, 1.2) })
+			buttons[p[1]] = b
+			b.MouseButton1Click:Connect(function()
+				s[item[2]] = p[1]
+				paint()
+				save()
+			end)
+		end
+		paint()
+	end
+
+	function builders.teams(s, item, order, group)
+		local teams = TeamsService:GetTeams()
+		local f = row(order, 0, item[3])
+		f.AutomaticSize = Enum.AutomaticSize.Y
+		f:FindFirstChildOfClass("TextLabel").Size = UDim2.new(1, -32, 0, 44)
+		local listF = new("Frame", {
+			Parent = f,
+			Position = UDim2.fromOffset(12, 44),
+			Size = UDim2.new(1, -24, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundTransparency = 1,
+			ZIndex = Z + 2,
+		}, { new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }), padding(0, 12, 0, 0) })
+
+		if #teams == 0 then
+			label({
+				Parent = listF,
+				Size = UDim2.new(1, 0, 0, 24),
+				Text = "Bu oyunda takım yok.",
+				TextSize = 13,
+				TextColor3 = THEME.SubText,
+				ZIndex = Z + 2,
+			})
+		end
+		for i, team in ipairs(teams) do
+			local r = new("TextButton", {
+				Parent = listF,
+				LayoutOrder = i,
+				Size = UDim2.new(1, 0, 0, 34),
+				BackgroundTransparency = 1,
+				AutoButtonColor = false,
+				Text = "",
+				ZIndex = Z + 2,
+			})
+			new("Frame", {
+				Parent = r,
+				AnchorPoint = Vector2.new(0, 0.5),
+				Position = UDim2.new(0, 6, 0.5, 0),
+				Size = UDim2.fromOffset(12, 12),
+				BackgroundColor3 = team.TeamColor.Color,
+				ZIndex = Z + 3,
+			}, { round(), stroke(BLACK, 0.85, 1) })
+			label({
+				Parent = r,
+				Position = UDim2.fromOffset(28, 0),
+				Size = UDim2.new(1, -70, 1, 0),
+				Text = team.Name,
+				TextSize = 14,
+				Font = THEME.FontMedium,
+				ZIndex = Z + 3,
+			})
+			local box = new("Frame", {
+				Parent = r,
+				AnchorPoint = Vector2.new(1, 0.5),
+				Position = UDim2.new(1, -4, 0.5, 0),
+				Size = UDim2.fromOffset(24, 24),
+				BackgroundColor3 = WHITE,
+				ZIndex = Z + 3,
+			}, { corner(8), stroke(BLACK, 0.8, 1) })
+			local mark = checkMark(box)
+			local function paint()
+				local on = s[item[2]][team.Name] == true
+				tween(box, 0.2, {
+					BackgroundColor3 = on and THEME.Primary or WHITE,
+					BackgroundTransparency = on and 0 or 0.3,
+				})
+				mark.Visible = on
+			end
+			paint()
+			r.MouseButton1Click:Connect(function()
+				local map = s[item[2]]
+				map[team.Name] = not map[team.Name] or nil
+				paint()
+				save()
+			end)
+		end
+		-- Takım filtresi kapalıyken liste soluk durur
+		local function dim()
+			local off = not s.TeamFilter
+			for _, d in ipairs(listF:GetDescendants()) do
+				if d:IsA("TextLabel") then
+					d.TextTransparency = off and 0.5 or 0
+				end
+			end
+		end
+		dim()
+		local last = s.TeamFilter
+		table.insert(live, function()
+			if s.TeamFilter ~= last then
+				last = s.TeamFilter
+				dim()
+			end
+		end)
+	end
+
+	local openGroup = nil
+	local realCloseDetail = nil
+	local closeToken = 0
+
+	local function closeSettings(instant)
+		if not openGroup then
+			return
+		end
+		openGroup = nil
+		if capture then
+			capture.Cancel()
+			capture = nil
+		end
+		sliding = nil
+		table.clear(live)
+		-- Sekmeler arası kaydırmayı geri ver
+		hub.swipe.Locked = false
+		if realCloseDetail then
+			hub.CloseDetail = realCloseDetail
+			realCloseDetail = nil
+		end
+		closeToken += 1
+		local token = closeToken
+		if instant then
+			overlay.Visible = false
+			return
+		end
+		tween(overlay, 0.25, { BackgroundTransparency = 1 })
+		tween(sheet, 0.3, { Position = UDim2.new(0.5, 0, 1, 10) }, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
+		task.delay(0.31, function()
+			if closeToken == token then
+				overlay.Visible = false
+			end
+		end)
+	end
+
+	local function openSettings(group)
+		if openGroup then
+			closeSettings(true)
+		end
+		openGroup = group
+		closeToken += 1
+		local layout = LAYOUT[group]
+		local s = settings[group]
+		sheetTitle.Text = layout.Title
+		for _, c in ipairs(scroll:GetChildren()) do
+			if c:IsA("GuiObject") then
+				c:Destroy()
+			end
+		end
+		for i, item in ipairs(layout) do
+			builders[item[1]](s, item, i, group)
+		end
+		scroll.CanvasPosition = Vector2.zero
+
+		-- Ayar açıkken sayfa yana kaymasın; sekmeye basılırsa ayar kapansın
+		hub.swipe.Input, hub.swipe.Active = nil, false
+		hub.swipe.Locked = true
+		realCloseDetail = hub.CloseDetail
+		hub.CloseDetail = function()
+			closeSettings()
+		end
+
+		overlay.Visible = true
+		overlay.BackgroundTransparency = 1
+		tween(overlay, 0.3, { BackgroundTransparency = 0.55 })
+		sheet.Position = UDim2.new(0.5, 0, 1, 10)
+		tween(sheet, 0.55, { Position = UDim2.new(0.5, 0, 0, 4) }, Enum.EasingStyle.Back)
+	end
+
+	doneBtn.MouseButton1Click:Connect(function()
+		closeSettings()
+	end)
+	overlay.MouseButton1Click:Connect(function()
+		closeSettings() -- boşluğa basınca kapanır
+	end)
+	page:GetPropertyChangedSignal("Visible"):Connect(function()
+		if not page.Visible then
+			closeSettings(true)
+		end
+	end)
+	if hub.onClose then
+		hub.onClose(function()
+			closeSettings(true)
+		end)
+	end
+
+	track(UserInputService.InputBegan:Connect(function(input)
+		if not capture then
+			return
+		end
+		local t = input.UserInputType
+		if t == Enum.UserInputType.Keyboard then
+			local c = capture
+			capture = nil
+			if input.KeyCode == Enum.KeyCode.Escape then
+				c.Cancel()
+			else
+				c.Set(input.KeyCode.Name)
+			end
+		elseif capture.Mouse and (t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.MouseButton2) then
+			-- Sol tık butonun kendisine basmak da olabilir: bir sonraki karede karar ver
+			local c = capture
+			task.defer(function()
+				if capture == c then
+					capture = nil
+					c.Set(t.Name)
+				end
+			end)
+		end
+	end))
+	track(UserInputService.InputChanged:Connect(function(input)
+		if sliding and (input == sliding.Input or input.UserInputType == Enum.UserInputType.MouseMovement) then
+			sliding.Move(input.Position.X)
+		end
+	end))
+	track(UserInputService.InputEnded:Connect(function(input)
+		if sliding and (input == sliding.Input or input.UserInputType == Enum.UserInputType.MouseButton1) then
+			sliding.Done()
+			sliding = nil
+		end
+	end))
+	track(game:GetService("RunService").RenderStepped:Connect(function()
+		if openGroup then
+			for _, fn in ipairs(live) do
+				fn()
+			end
+		end
+	end))
+
+	--------------------------------------------------------------------
+	-- KARTLAR + AYARLAR BUTONU (Execute'un solunda)
+	--------------------------------------------------------------------
+	hub.scriptPage(page, "HER OYUNDA ÇALIŞIR", SCRIPTS)
+
+	local grid
+	for _, c in ipairs(page:GetChildren()) do
+		if c:IsA("Frame") and c:FindFirstChildOfClass("UIGridLayout") then
+			grid = c
+		end
+	end
+	for _, cardF in ipairs(grid and grid:GetChildren() or {}) do
+		local data = cardF:IsA("Frame") and SCRIPTS[cardF.LayoutOrder]
+		local execBtn
+		for _, c in ipairs(cardF:GetChildren()) do
+			if c:IsA("TextButton") and c.Text == "Execute" then
+				execBtn = c
+			end
+		end
+		if data and data.Settings and execBtn then
+			execBtn.Position = UDim2.new(0.5, 25, 1, -28)
+			execBtn.Size = UDim2.new(1, -66, 0, 40)
+
+			local gear = new("TextButton", {
+				Parent = cardF,
+				Name = "Ayarlar",
+				AnchorPoint = Vector2.new(0.5, 0.5), -- basınca ortasından küçülsün
+				Position = UDim2.new(0, 29, 1, -28),
+				Size = UDim2.fromOffset(42, 40),
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = 0.3,
+				AutoButtonColor = false,
+				Text = "",
+				ZIndex = 3,
+			}, { corner(14), glassEdge(0, 1.4) })
+			pressable(gear)
+			-- Ayar simgesi: üç çizgi ve üzerlerinde düğmeler
+			for i, x in ipairs({ 0.65, 0.35, 0.58 }) do
+				local y = (i - 2) * 7
+				new("Frame", {
+					Parent = gear,
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.new(0.5, 0, 0.5, y),
+					Size = UDim2.fromOffset(18, 2),
+					BackgroundColor3 = THEME.Text,
+					BorderSizePixel = 0,
+					ZIndex = 4,
+				}, { round() })
+				new("Frame", {
+					Parent = gear,
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.new(0.5, (x - 0.5) * 18, 0.5, y),
+					Size = UDim2.fromOffset(6, 6),
+					BackgroundColor3 = WHITE,
+					ZIndex = 5,
+				}, { round(), stroke(THEME.Text, 0, 1.5) })
+			end
+			gear.MouseButton1Click:Connect(function()
+				openSettings(data.Settings)
+			end)
+		end
+	end
+end
