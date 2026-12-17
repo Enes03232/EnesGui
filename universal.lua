@@ -58,6 +58,7 @@ local DEFAULTS = {
 		Distance = false,
 		TeamFilter = false,
 		Teams = {}, -- [takım adı] = true
+		Theme = "Klasik", -- highlight teması
 	},
 	Aimbot = {
 		Enabled = false,
@@ -90,6 +91,7 @@ local LAYOUT = {
 		{ "switch", "Enabled", "ESP", "Tüm ESP sistemini açar veya kapatır." },
 		{ "key", "Key", "ESP Tuşu", "Bu tuşla ESP açılıp kapanır." },
 		{ "slider", "Visibility", "Görünürlük", "Highlight ve çizgilerin ne kadar belirgin olacağı.", 0, 100, "%" },
+		{ "themes", "Theme", "ESP Teması", "Karakterlerin içindeki highlight canlı renklerle hareket eder." },
 		{ "slider", "MaxRange", "Görüntüleme Mesafesi", "Sadece bu mesafe içindeki oyuncuları gösterir.", 50, 2000, " stud", "Sınırsız" },
 		{ "switch", "Snapline", "Snapline", "Ekranın alt ortasından oyuncuya çizgi çizer." },
 		{ "switch", "TeamColorSnapline", "Takım Rengi Snapline", "Çizgi rengini oyuncunun takım rengi yapar." },
@@ -113,6 +115,26 @@ local LAYOUT = {
 		{ "key", "Key", "Görünmezlik Tuşu", "Bu tuşla görünmezlik açılıp kapanır." },
 		{ "stop", "Görünmezlik", "Scripti Kapat", "Görünmezliği ve ekrandaki butonu tamamen kapatır." },
 	},
+}
+
+-- ESP temaları: { ad, önizleme renkleri, yazı koyu mu }
+-- (asıl hareketli renkler TeamESP scriptinde, isimler aynı olmalı)
+local rgb = Color3.fromRGB
+local ESP_THEMES = {
+	{ "Klasik", { rgb(255, 95, 95), rgb(95, 150, 255), rgb(95, 220, 135) } },
+	{ "Okyanus", { rgb(0, 55, 150), rgb(0, 140, 200), rgb(60, 215, 255) } },
+	{ "Lav", { rgb(110, 8, 0), rgb(255, 60, 0), rgb(255, 160, 20) } },
+	{ "Galaksi", { rgb(55, 20, 140), rgb(18, 22, 85), rgb(160, 45, 200), rgb(235, 90, 190) } },
+	{ "Gökkuşağı", { rgb(255, 70, 70), rgb(255, 200, 50), rgb(70, 220, 110), rgb(70, 150, 255), rgb(190, 80, 255) } },
+	{ "Neon", { rgb(0, 255, 240), rgb(255, 0, 200) } },
+	{ "Altın", { rgb(205, 145, 20), rgb(255, 215, 90), rgb(255, 248, 215) }, true },
+	{ "Buz", { rgb(120, 200, 255), rgb(230, 248, 255), rgb(160, 230, 255) }, true },
+	{ "Zehir", { rgb(20, 110, 20), rgb(130, 255, 40), rgb(200, 255, 60) } },
+	{ "Kan Ayı", { rgb(60, 0, 0), rgb(255, 25, 25), rgb(85, 0, 0) } },
+	{ "Hayalet", { rgb(235, 235, 255), rgb(185, 195, 255), rgb(250, 250, 255) }, true },
+	{ "Kuzey Işıkları", { rgb(30, 255, 150), rgb(0, 200, 210), rgb(120, 90, 255), rgb(220, 90, 255) } },
+	{ "Sakura", { rgb(255, 170, 200), rgb(255, 225, 235), rgb(255, 120, 170) }, true },
+	{ "Gün Batımı", { rgb(255, 95, 60), rgb(255, 160, 70), rgb(230, 70, 140), rgb(120, 60, 180) } },
 }
 
 local SAVE_FILE = "EnesHUB/UniversalAyarlar.json"
@@ -613,6 +635,102 @@ return function(hub, page)
 				s[item[2]] = p[1]
 				paint()
 				save()
+			end)
+		end
+		paint()
+	end
+
+	-- Tema seçici: her kutucukta temanın renkleri canlı akar
+	function builders.themes(s, item, order)
+		local COLS, CELL, GAP = 3, 54, 8
+		local rows = math.ceil(#ESP_THEMES / COLS)
+		local f = row(order, 66 + rows * (CELL + GAP), item[3], item[4])
+		local grid = new("Frame", {
+			Parent = f,
+			Position = UDim2.fromOffset(14, 62),
+			Size = UDim2.new(1, -28, 0, rows * (CELL + GAP)),
+			BackgroundTransparency = 1,
+			ZIndex = Z + 2,
+		}, {
+			new("UIGridLayout", {
+				CellSize = UDim2.new(1 / COLS, -6, 0, CELL),
+				CellPadding = UDim2.fromOffset(GAP, GAP),
+				SortOrder = Enum.SortOrder.LayoutOrder,
+			}),
+		})
+		local tiles = {}
+		local function paint()
+			for name, t in pairs(tiles) do
+				local on = s[item[2]] == name
+				tween(t.Stroke, 0.2, {
+					Color = on and THEME.Text or WHITE,
+					Thickness = on and 2.5 or 1.2,
+					Transparency = on and 0 or 0.2,
+				})
+				t.Check.Visible = on
+			end
+		end
+		for i, th in ipairs(ESP_THEMES) do
+			local keys = {}
+			for n, c in ipairs(th[2]) do
+				keys[n] = ColorSequenceKeypoint.new((n - 1) / #th[2], c)
+			end
+			keys[#keys + 1] = ColorSequenceKeypoint.new(1, th[2][1]) -- başa sarsın
+			local b = new("TextButton", {
+				Parent = grid,
+				LayoutOrder = i,
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = 0,
+				AutoButtonColor = false,
+				Text = "",
+				ZIndex = Z + 3,
+			}, { corner(14) })
+			local grad = new("UIGradient", { Parent = b, Color = ColorSequence.new(keys) })
+			local st = new("UIStroke", {
+				Parent = b,
+				Color = WHITE,
+				Thickness = 1.2,
+				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+			})
+			label({
+				Parent = b,
+				AnchorPoint = Vector2.new(0.5, 1),
+				Position = UDim2.new(0.5, 0, 1, -6),
+				Size = UDim2.new(1, -8, 0, 16),
+				Text = th[1],
+				TextSize = 12,
+				Font = THEME.FontBold,
+				TextColor3 = th[3] and THEME.Text or WHITE,
+				TextStrokeTransparency = th[3] and 1 or 0.75,
+				TextXAlignment = Enum.TextXAlignment.Center,
+				ZIndex = Z + 4,
+			})
+			-- Seçili işareti: koyu yuvarlak içinde beyaz tik
+			local check = new("Frame", {
+				Parent = b,
+				AnchorPoint = Vector2.new(1, 0),
+				Position = UDim2.new(1, -5, 0, 5),
+				Size = UDim2.fromOffset(16, 16),
+				BackgroundColor3 = THEME.Text,
+				Visible = false,
+				ZIndex = Z + 4,
+			}, { round() })
+			local lines = checkMark(check):GetChildren()
+			lines[1].Size = UDim2.fromOffset(5, 2)
+			lines[1].Position = UDim2.new(0.5, -3, 0.5, 1)
+			lines[2].Size = UDim2.fromOffset(8, 2)
+			lines[2].Position = UDim2.new(0.5, 1.5, 0.5, -0.5)
+			tiles[th[1]] = { Stroke = st, Check = check }
+			b.MouseButton1Click:Connect(function()
+				s[item[2]] = th[1]
+				paint()
+				save()
+			end)
+			-- Canlı önizleme: renkler kutucuk içinde akar
+			table.insert(live, function()
+				local t = os.clock()
+				grad.Rotation = (t * 25 + i * 37) % 360
+				grad.Offset = Vector2.new(math.sin(t * 0.9 + i) * 0.35, 0)
 			end)
 		end
 		paint()
