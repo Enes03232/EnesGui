@@ -1,1 +1,873 @@
-local _a={{Version=string.char(118,50,46,48,46,48),Date=string.char(49,50,46,49,50,46,50,48,50,54),Notes={string.char(72,117,98,32,53,32,112,97,114,195,167,97,121,97,32,97,121,114,196,177,108,100,196,177,58,32,80,97,110,101,108,44,32,72,111,109,101,44,32,77,97,105,110,44,32,85,110,105,118,101,114,115,97,108,44,32,71,97,109,101,46),(string.char(83,101,107,109,101,108,101,114,32,71,105,116,72,117,98,39,100,97,110,32,121,195,188,107,108,101,110,105,121,111,114,44,32,103,195,188,110,99,101,108,108,101,109,101,108,101,114,32,107,101,110,100,105,108,105,196,159,105,110,100,101,110,32,103)..string.char(101,108,105,121,111,114,46)),},},{Version=string.char(118,49,46,57,46,48),Date=string.char(49,50,46,49,50,46,50,48,50,54),Notes={string.char(76,111,103,111,110,117,110,32,97,114,107,97,115,196,177,110,100,97,107,105,32,115,105,121,97,104,32,122,101,109,105,110,32,107,97,108,107,116,196,177,46),string.char(196,176,109,108,101,99,105,32,116,97,107,105,112,32,101,100,101,110,32,98,97,108,111,110,32,107,97,108,100,196,177,114,196,177,108,100,196,177,46),string.char(83,101,107,109,101,32,98,117,116,111,110,117,110,117,110,32,107,101,110,97,114,196,177,32,100,195,188,122,101,108,116,105,108,100,105,46),},},{Version=string.char(118,49,46,56,46,48),Date=string.char(49,50,46,49,50,46,50,48,50,54),Notes={string.char(89,101,110,105,32,99,97,109,32,69,32,108,111,103,111,115,117,46),string.char(85,110,105,118,101,114,115,97,108,58,32,84,101,97,109,32,69,83,80,32,118,101,32,65,105,109,98,111,116,32,101,107,108,101,110,100,105,46),string.char(196,176,122,108,101,114,107,101,110,32,195,188,115,116,116,101,107,105,32,107,97,112,115,195,188,108,195,188,32,107,97,121,100,196,177,114,97,114,97,107,32,111,121,117,110,99,117,32,100,101,196,159,105,197,159,116,105,114,46),string.char(83,101,107,109,101,32,115,101,195,167,105,99,105,32,118,101,32,105,122,108,101,32,98,117,116,111,110,117,32,76,105,113,117,105,100,32,71,108,97,115,115,32,111,108,100,117,46),},},{Version=string.char(118,49,46,55,46,48),Date=string.char(49,50,46,49,50,46,50,48,50,54),Notes={(string.char(89,101,110,105,32,97,195,167,196,177,108,196,177,197,159,58,32,121,97,122,196,177,32,195,182,110,99,101,32,195,167,105,122,103,105,32,111,108,97,114,97,107,32,195,167,196,177,107,97,114,44,32,115,111,110,114,97,32,196,177,197,159,196,177)..string.char(107,108,97,32,100,111,108,97,114,46)),string.char(83,101,107,109,101,32,103,101,195,167,105,197,159,105,32,115,97,100,101,108,101,197,159,116,105,44,32,112,97,110,101,108,32,97,114,116,196,177,107,32,103,101,195,167,105,197,159,116,101,32,98,195,188,107,195,188,108,109,195,188,121,111,114,46),string.char(79,121,117,110,99,117,32,100,101,116,97,121,196,177,32,115,97,100,101,108,101,197,159,116,105,114,105,108,100,105,46),},},}local function _b()if identifyexecutor then local _c,_d=pcall(identifyexecutor)if _c and _d then return tostring(_d)end end return string.char(82,111,98,108,111,120,32,83,116,117,100,105,111)end local _e=game:GetService(string.char(80,108,97,121,101,114,115))local _f=game:GetService(string.char(84,119,101,101,110,83,101,114,118,105,99,101))local _g=game:GetService(string.char(77,97,114,107,101,116,112,108,97,99,101,83,101,114,118,105,99,101))return function(_h,_i)local _j,_k,_l,_m,_n,_o=_h.CONFIG,_h.THEME,_h.WHITE,_h.BLACK,_h.LocalPlayer,_h.new local _p,_q,_r,_s,_t,_u=_h.corner,_h.round,_h.stroke,_h.padding,_h.list,_h.label local _v,_w,_x,_y,_z,_A=_h.track,_h.getHeadshot,_h.card,_h.sectionHeader,_h.chip,_h.screenGui _h.setVersion(_a[1].Version)local _B=_o(string.char(70,114,97,109,101),{Parent=_i,LayoutOrder=1,Size=UDim2.new(1,0,0,120),BackgroundColor3=_l,BackgroundTransparency=0.55,ClipsDescendants=true,ZIndex=2,},{_p(22),_r(_l,0,1.5),_o(string.char(85,73,71,114,97,100,105,101,110,116),{Rotation=20,Color=ColorSequence.new(_l,Color3.fromRGB(228,228,236)),}),})local _C=_o(string.char(70,114,97,109,101),{Parent=_B,Size=UDim2.fromScale(1,1),BackgroundColor3=_l,BackgroundTransparency=0,ZIndex=3,},{_p(22)})local _D=_o(string.char(85,73,71,114,97,100,105,101,110,116),{Parent=_C,Rotation=20,Offset=Vector2.new(-1,0),Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.42,1),NumberSequenceKeypoint.new(0.5,0.35),NumberSequenceKeypoint.new(0.58,1),NumberSequenceKeypoint.new(1,1),}),})_f:Create(_D,TweenInfo.new(2.4,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,false,2),{Offset=Vector2.new(1,0),}):Play()_u({Parent=_B,Position=UDim2.fromOffset(24,20),Size=UDim2.new(1,-140,0,20),Text=string.char(87,101,108,99,111,109,101,44),TextSize=17,Font=_k.FontMedium,TextColor3=_k.SubText,ZIndex=4,})_u({Parent=_B,Position=UDim2.fromOffset(24,40),Size=UDim2.new(1,-140,0,40),Text=_n.DisplayName,TextSize=36,Font=_k.FontBold,ZIndex=4,})local _E=_u({Parent=_B,Position=UDim2.fromOffset(24,84),Size=UDim2.new(1,-140,0,18),Text="",TextSize=14,TextColor3=_k.SubText,ZIndex=4,})local _F=_u({Parent=_B,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.new(1,-62,0.5,0),Size=UDim2.fromOffset(76,76),Text=string.char(240,159,145,139),TextSize=56,TextXAlignment=Enum.TextXAlignment.Center,Rotation=-10,ZIndex=4,})_f:Create(_F,TweenInfo.new(0.7,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Rotation=15,}):Play()task.spawn(function()while _A.Parent do _E.Text=os.date(string.char(37,72,58,37,77,58,37,83))..string.char(32,32,226,128,162,32,32)..os.date(string.char(37,100,46,37,109,46,37,89))task.wait(1)end end)_y(_i,string.char(80,82,79,70,196,176,76),2)local _G=_x(_i,100,3)local _H=_o(string.char(70,114,97,109,101),{Parent=_G,Position=UDim2.fromOffset(16,16),Size=UDim2.fromOffset(68,68),BackgroundTransparency=1,ZIndex=3,})local _I=_o(string.char(73,109,97,103,101,76,97,98,101,108),{Parent=_H,Size=UDim2.fromScale(1,1),BackgroundColor3=Color3.fromRGB(232,232,238),BackgroundTransparency=0,Image="",ZIndex=4,},{_q(),_r(_l,0,3)})task.spawn(function()_I.Image=_w(_n.UserId)end)_u({Parent=_G,Position=UDim2.fromOffset(100,16),Size=UDim2.new(1,-116,0,24),Text=_n.DisplayName,TextSize=20,Font=_k.FontBold,ZIndex=3,})_u({Parent=_G,Position=UDim2.fromOffset(100,40),Size=UDim2.new(1,-116,0,18),Text=string.char(64).._n.Name,TextSize=15,TextColor3=_k.SubText,ZIndex=3,})local _J=_o(string.char(70,114,97,109,101),{Parent=_G,Position=UDim2.fromOffset(100,64),Size=UDim2.new(1,-116,0,22),BackgroundTransparency=1,ZIndex=3,},{_t(6,Enum.FillDirection.Horizontal)})_z(_J,string.char(73,68,32).._n.UserId,_k.Primary,1)_z(_J,_n.AccountAge..string.char(32,103,195,188,110),_k.Primary,2)if _n.MembershipType==Enum.MembershipType.Premium then _z(_J,string.char(80,114,101,109,105,117,109),_k.Gold,3)else _z(_J,string.char(83,116,97,110,100,97,114,116),_k.SubText,3)end _y(_i,string.char(80,65,78,69,76,32,72,65,75,75,73,78,68,65),4)local _K=_x(_i,nil,5)_t(0).Parent=_K local _L={}local _M={{string.char(80,97,110,101,108),_j.HubName},{string.char(83,195,188,114,195,188,109),_a[1].Version},{string.char(79,121,117,110),string.char(89,195,188,107,108,101,110,105,121,111,114,46,46,46)},{string.char(80,108,97,99,101,32,73,68),tostring(game.PlaceId)},{string.char(83,117,110,117,99,117),#_e:GetPlayers()..string.char(32,111,121,117,110,99,117)},{string.char(69,120,101,99,117,116,111,114),_b()},{string.char(65,195,167,32,47,32,75,97,112,97,116),_j.ToggleKey.Name},}for _N,_O in ipairs(_M)do local _P=_o(string.char(70,114,97,109,101),{Parent=_K,LayoutOrder=_N,Size=UDim2.new(1,0,0,44),BackgroundTransparency=1,ZIndex=3,})if _N>1 then _o(string.char(70,114,97,109,101),{Parent=_P,Position=UDim2.fromOffset(16,0),Size=UDim2.new(1,-16,0,1),BackgroundColor3=_m,BackgroundTransparency=0.92,BorderSizePixel=0,ZIndex=3,})end _u({Parent=_P,Position=UDim2.fromOffset(16,0),Size=UDim2.new(0.4,-16,1,0),Text=_O[1],TextSize=15,Font=_k.FontMedium,ZIndex=3,})_L[_O[1]]=_u({Parent=_P,AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-16,0,0),Size=UDim2.new(0.6,-16,1,0),Text=_O[2],TextSize=15,TextColor3=_k.SubText,TextXAlignment=Enum.TextXAlignment.Right,ZIndex=3,})end task.spawn(function()local _Q,_R=pcall(function()return _g:GetProductInfo(game.PlaceId)end)_L[string.char(79,121,117,110)].Text=(_Q and _R and _R.Name)or string.char(66,105,108,105,110,109,105,121,111,114)end)local function _S()_L[string.char(83,117,110,117,99,117)].Text=#_e:GetPlayers()..string.char(32,111,121,117,110,99,117)end _S()_v(_e.PlayerAdded:Connect(_S))_v(_e.PlayerRemoving:Connect(function()task.defer(_S)end))_y(_i,string.char(71,195,156,78,67,69,76,76,69,77,69,76,69,82),6)for _T,_U in ipairs(_a)do if _T>4 then break end local _V=_x(_i,nil,6+_T)_s(14,14,16,16).Parent=_V _t(6).Parent=_V local _W=_o(string.char(70,114,97,109,101),{Parent=_V,LayoutOrder=0,Size=UDim2.new(1,0,0,22),BackgroundTransparency=1,ZIndex=3,})_z(_W,_U.Version,_T==1 and _k.Green or _k.Primary)_u({Parent=_W,AnchorPoint=Vector2.new(1,0),Position=UDim2.fromScale(1,0),Size=UDim2.new(0.5,0,1,0),Text=_U.Date,TextSize=13,TextColor3=_k.SubText,TextXAlignment=Enum.TextXAlignment.Right,ZIndex=3,})for _X,_Y in ipairs(_U.Notes)do _u({Parent=_V,LayoutOrder=_X,Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,Text=string.char(226,128,162,32,32).._Y,TextSize=14,TextColor3=Color3.fromRGB(60,60,66),TextWrapped=true,TextTruncate=Enum.TextTruncate.None,ZIndex=3,})end end end
+-- ENES HUB - HOME sekmesi (Panel.lua yükler, tek başına çalıştırılmaz)
+
+-- Home sekmesindeki güncelleme notları (en yeni üstte, sadece ilk 4'ü gösterilir)
+-- Panelde yazan sürüm numarası da buradaki ilk kayıttan alınır
+local UPDATES = {
+	{
+		Version = "v2.1.0",
+		Date = "18.12.2026",
+		Notes = {
+			"Yeni Home: saate göre değişen gökyüzü ve 3D profil kartı.",
+			"Universal: ESP ve Aimbot için çark butonlu ayarlar.",
+			"Açık scriptlerde bildirimden \"Yeniden çalıştır\".",
+			"Main: oyuncunun orijinal Roblox avatarını görme butonu.",
+		},
+	},
+	{
+		Version = "v2.0.0",
+		Date = "12.12.2026",
+		Notes = {
+			"Hub 5 parçaya ayrıldı: Panel, Home, Main, Universal, Game.",
+			"Sekmeler GitHub'dan yükleniyor, güncellemeler kendiliğinden geliyor.",
+		},
+	},
+	{
+		Version = "v1.9.0",
+		Date = "12.12.2026",
+		Notes = {
+			"Logonun arkasındaki siyah zemin kalktı.",
+			"İmleci takip eden balon kaldırıldı.",
+			"Sekme butonunun kenarı düzeltildi.",
+		},
+	},
+	{
+		Version = "v1.8.0",
+		Date = "12.12.2026",
+		Notes = {
+			"Yeni cam E logosu.",
+			"Universal: Team ESP ve Aimbot eklendi.",
+			"İzlerken üstteki kapsülü kaydırarak oyuncu değiştir.",
+			"Sekme seçici ve izle butonu Liquid Glass oldu.",
+		},
+	},
+}
+
+local DAYS = { "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi" }
+local MONTHS = { "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık" }
+
+-- Günün bölümleri: selam, gökyüzü renkleri (üst, alt), yazı rengi açık mı, güneş yüksekliği
+local SKY = {
+	morning = { "Günaydın", Color3.fromRGB(255, 226, 196), Color3.fromRGB(255, 249, 242), false, 0.62 },
+	day = { "İyi günler", Color3.fromRGB(226, 228, 236), Color3.fromRGB(255, 255, 255), false, 0.34 },
+	evening = { "İyi akşamlar", Color3.fromRGB(255, 178, 140), Color3.fromRGB(255, 224, 200), false, 0.7 },
+	night = { "İyi geceler", Color3.fromRGB(34, 34, 46), Color3.fromRGB(78, 76, 98), true, 0 },
+}
+local function skyPhase(hour)
+	if hour >= 5 and hour < 11 then
+		return "morning"
+	elseif hour >= 11 and hour < 17 then
+		return "day"
+	elseif hour >= 17 and hour < 21 then
+		return "evening"
+	end
+	return "night"
+end
+
+local function getExecutorName()
+	if identifyexecutor then
+		local ok, name = pcall(identifyexecutor)
+		if ok and name then
+			return tostring(name)
+		end
+	end
+	return "Roblox Studio"
+end
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+return function(hub, page)
+	local CONFIG, THEME, WHITE, BLACK, LocalPlayer, new = hub.CONFIG, hub.THEME, hub.WHITE, hub.BLACK, hub.LocalPlayer, hub.new
+	local corner, round, stroke, padding, list, label = hub.corner, hub.round, hub.stroke, hub.padding, hub.list, hub.label
+	local track, getHeadshot, card, sectionHeader, chip, screenGui = hub.track, hub.getHeadshot, hub.card, hub.sectionHeader, hub.chip, hub.screenGui
+	local tween, glassEdge, pressable, isPress = hub.tween, hub.glassEdge, hub.pressable, hub.isPress
+
+	hub.setVersion(UPDATES[1].Version)
+
+	local function loop(obj, time, goal, delay)
+		TweenService:Create(obj, TweenInfo.new(time, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, delay or 0), goal):Play()
+	end
+
+	--------------------------------------------------------------------
+	-- CANLI KARŞILAMA (saate göre gökyüzü: sabah, gündüz, akşam, gece)
+	--------------------------------------------------------------------
+	do
+		local hero = new("Frame", {
+			Parent = page,
+			LayoutOrder = 1,
+			Size = UDim2.new(1, 0, 0, 150),
+			BackgroundColor3 = WHITE,
+			ClipsDescendants = true,
+			ZIndex = 2,
+		}, { corner(24), stroke(WHITE, 0.1, 1.5) })
+		-- Alt renk: yukarıdan aşağı belirginleşen ikinci katman
+		local lower = new("Frame", {
+			Parent = hero,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = WHITE,
+			ZIndex = 2,
+		}, {
+			corner(24),
+			new("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(1, 0) }),
+		})
+
+		-- Yıldızlar (gece)
+		local stars = {}
+		local rng = Random.new(7)
+		for i = 1, 22 do
+			local size = rng:NextNumber(2, 4)
+			local s = new("Frame", {
+				Parent = hero,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(rng:NextNumber(0.03, 0.97), rng:NextNumber(0.06, 0.94)),
+				Size = UDim2.fromOffset(size, size),
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = 1,
+				ZIndex = 3,
+			}, { round() })
+			stars[i] = { Frame = s, Base = rng:NextNumber(0.05, 0.45), Speed = rng:NextNumber(0.8, 2.2), Phase = rng:NextNumber(0, 6) }
+		end
+
+		-- Bulutlar (gündüz): üst üste binmiş yuvarlaklar, yavaşça kayar
+		local clouds = {}
+		for i = 1, 3 do
+			local scale = 0.7 + i * 0.18
+			local c = new("Frame", {
+				Parent = hero,
+				Size = UDim2.fromOffset(90 * scale, 34 * scale),
+				Position = UDim2.new(0, -120, 0, 14 + (i - 1) * 34),
+				BackgroundTransparency = 1,
+				ZIndex = 3,
+			})
+			for _, part in ipairs({ { 0, 0.45, 1, 0.55 }, { 0.12, 0.1, 0.42, 0.85 }, { 0.42, 0, 0.42, 1 } }) do
+				new("Frame", {
+					Parent = c,
+					Position = UDim2.fromScale(part[1], part[2]),
+					Size = UDim2.fromScale(part[3], part[4]),
+					BackgroundColor3 = WHITE,
+					BackgroundTransparency = 0.25,
+					ZIndex = 3,
+				}, { round() })
+			end
+			clouds[i] = { Frame = c, Speed = 9 + i * 4, X = (i - 1) * 260 }
+		end
+
+		-- Güneş: parlayan halkalar + yavaş dönen ışınlar
+		local sun = new("Frame", {
+			Parent = hero,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.86, 0.4),
+			Size = UDim2.fromOffset(56, 56),
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		})
+		local rays = new("Frame", {
+			Parent = sun,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(96, 96),
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		})
+		local sunParts = {}
+		for i = 0, 5 do
+			sunParts[#sunParts + 1] = new("Frame", {
+				Parent = rays,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromOffset(3, 96),
+				Rotation = i * 30,
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = 0.55,
+				BorderSizePixel = 0,
+				ZIndex = 3,
+			}, {
+				round(),
+				new("UIGradient", {
+					Rotation = 90,
+					Transparency = NumberSequence.new({
+						NumberSequenceKeypoint.new(0, 1),
+						NumberSequenceKeypoint.new(0.3, 0.4),
+						NumberSequenceKeypoint.new(0.5, 1),
+						NumberSequenceKeypoint.new(0.7, 0.4),
+						NumberSequenceKeypoint.new(1, 1),
+					}),
+				}),
+			})
+		end
+		TweenService:Create(rays, TweenInfo.new(30, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1), { Rotation = 360 }):Play()
+		local glow = new("Frame", {
+			Parent = sun,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(78, 78),
+			BackgroundColor3 = WHITE,
+			BackgroundTransparency = 0.7,
+			ZIndex = 3,
+		}, { round() })
+		loop(glow, 2.2, { Size = UDim2.fromOffset(88, 88), BackgroundTransparency = 0.8 })
+		local disc = new("Frame", {
+			Parent = sun,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(52, 52),
+			BackgroundColor3 = Color3.fromRGB(255, 205, 110),
+			ZIndex = 4,
+		}, {
+			round(),
+			new("UIGradient", {
+				Rotation = 45,
+				Color = ColorSequence.new(Color3.fromRGB(255, 236, 170), Color3.fromRGB(255, 170, 70)),
+			}),
+		})
+
+		-- Ay (gece): beyaz daire, üstüne gökyüzü renginde ikinci daire = hilal
+		local moon = new("Frame", {
+			Parent = hero,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.86, 0.42),
+			Size = UDim2.fromOffset(50, 50),
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		})
+		local moonGlow = new("Frame", {
+			Parent = moon,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(80, 80),
+			BackgroundColor3 = WHITE,
+			BackgroundTransparency = 0.88,
+			ZIndex = 3,
+		}, { round() })
+		loop(moonGlow, 2.6, { Size = UDim2.fromOffset(92, 92), BackgroundTransparency = 0.93 })
+		new("Frame", {
+			Parent = moon,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = Color3.fromRGB(250, 248, 236),
+			ZIndex = 4,
+		}, { round() })
+		local moonCut = new("Frame", {
+			Parent = moon,
+			Position = UDim2.fromOffset(14, -6),
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = SKY.night[2],
+			ZIndex = 5,
+		}, { round() })
+
+		-- Yazılar
+		local greet = label({
+			Parent = hero,
+			Position = UDim2.fromOffset(24, 22),
+			Size = UDim2.new(1, -150, 0, 22),
+			TextSize = 18,
+			Font = THEME.FontMedium,
+			ZIndex = 6,
+		})
+		local nameLabel = label({
+			Parent = hero,
+			Position = UDim2.fromOffset(24, 46),
+			Size = UDim2.new(1, -150, 0, 44),
+			Text = LocalPlayer.DisplayName,
+			TextSize = 38,
+			Font = THEME.FontBold,
+			ZIndex = 6,
+		})
+		local clockLabel = label({
+			Parent = hero,
+			Position = UDim2.fromOffset(24, 98),
+			Size = UDim2.new(1, -150, 0, 20),
+			TextSize = 15,
+			Font = THEME.FontMedium,
+			ZIndex = 6,
+		})
+		local dateLabel = label({
+			Parent = hero,
+			Position = UDim2.fromOffset(24, 118),
+			Size = UDim2.new(1, -150, 0, 18),
+			TextSize = 13,
+			ZIndex = 6,
+		})
+
+		local phase = nil
+		local function applyPhase(name, instant)
+			phase = name
+			local p = SKY[name]
+			local t = instant and 0 or 1.2
+			local textColor = p[4] and WHITE or THEME.Text
+			local subColor = p[4] and Color3.fromRGB(214, 214, 226) or THEME.SubText
+			local function set(obj, props)
+				if t == 0 then
+					for k, v in pairs(props) do
+						obj[k] = v
+					end
+				else
+					tween(obj, t, props, Enum.EasingStyle.Sine)
+				end
+			end
+			set(hero, { BackgroundColor3 = p[2] })
+			set(lower, { BackgroundColor3 = p[3] })
+			set(greet, { TextColor3 = subColor })
+			set(nameLabel, { TextColor3 = textColor })
+			set(clockLabel, { TextColor3 = textColor })
+			set(dateLabel, { TextColor3 = subColor })
+			moonCut.BackgroundColor3 = p[2]
+			local isNight = name == "night"
+			sun.Visible = not isNight
+			moon.Visible = isNight
+			if not isNight then
+				set(sun, { Position = UDim2.fromScale(0.86, p[5]) })
+				set(disc, { BackgroundColor3 = name == "evening" and Color3.fromRGB(255, 150, 90) or Color3.fromRGB(255, 205, 110) })
+			end
+			for _, c in ipairs(clouds) do
+				c.Frame.Visible = name == "morning" or name == "day"
+			end
+		end
+
+		local start = os.clock()
+		track(RunService.RenderStepped:Connect(function(dt)
+			if not page.Visible then
+				return
+			end
+			local now = os.clock() - start
+			if phase == "night" then -- yıldızlar göz kırpar
+				for _, s in ipairs(stars) do
+					s.Frame.BackgroundTransparency = s.Base + (1 - s.Base) * (0.5 + 0.5 * math.sin(now * s.Speed + s.Phase)) * 0.7
+				end
+			end
+			if phase == "morning" or phase == "day" then
+				local w = hero.AbsoluteSize.X + 240
+				for _, c in ipairs(clouds) do
+					c.X = (c.X + c.Speed * dt) % w
+					c.Frame.Position = UDim2.new(0, c.X - 120, 0, c.Frame.Position.Y.Offset)
+				end
+			end
+		end))
+
+		task.spawn(function()
+			while screenGui.Parent do
+				local d = os.date("*t")
+				local name = skyPhase(d.hour)
+				if name ~= phase then
+					local first = phase == nil
+					applyPhase(name, first)
+					if name ~= "night" then
+						for _, s in ipairs(stars) do
+							s.Frame.BackgroundTransparency = 1
+						end
+					end
+				end
+				greet.Text = SKY[name][1] .. ","
+				clockLabel.Text = os.date("%H:%M:%S")
+				dateLabel.Text = DAYS[d.wday] .. ", " .. d.day .. " " .. MONTHS[d.month] .. " " .. d.year
+				task.wait(1)
+			end
+		end)
+	end
+
+	--------------------------------------------------------------------
+	-- PROFİLİM: kendi 3D karakterin + bilgilerin
+	--------------------------------------------------------------------
+	sectionHeader(page, "PROFİLİM", 2)
+	do
+		local profile = card(page, 300, 3)
+
+		local function getHumanoid()
+			local char = LocalPlayer.Character
+			return char and char:FindFirstChildOfClass("Humanoid")
+		end
+		local function getRoot()
+			local char = LocalPlayer.Character
+			return char and char:FindFirstChild("HumanoidRootPart")
+		end
+
+		-- Sol: 3D karakter
+		local left = new("Frame", {
+			Parent = profile,
+			Position = UDim2.fromOffset(10, 10),
+			Size = UDim2.new(0, 200, 1, -20),
+			BackgroundColor3 = WHITE,
+			BackgroundTransparency = 0.6,
+			ClipsDescendants = true,
+			ZIndex = 3,
+		}, { corner(18), glassEdge(0.1, 1) })
+		new("Frame", { -- zemindeki gölge
+			Parent = left,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 1, -22),
+			Size = UDim2.fromOffset(110, 14),
+			BackgroundColor3 = BLACK,
+			BackgroundTransparency = 0.88,
+			ZIndex = 3,
+		}, { round() })
+		local viewport = new("ViewportFrame", {
+			Parent = left,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			Ambient = Color3.fromRGB(190, 190, 198),
+			LightColor = WHITE,
+			LightDirection = Vector3.new(0.5, -0.8, 1),
+			ZIndex = 4,
+		})
+		local fallback = new("ImageLabel", {
+			Parent = left,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			ScaleType = Enum.ScaleType.Fit,
+			Image = "",
+			ZIndex = 4,
+		})
+		local grab = new("TextButton", {
+			Parent = left,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			AutoButtonColor = false,
+			Text = "",
+			ZIndex = 5,
+		})
+		local camera = new("Camera", { Parent = viewport, FieldOfView = 30 })
+		viewport.CurrentCamera = camera
+
+		local ready, center, distance = false, Vector3.zero, 12
+		local angle, spin = 0.9, -2.2
+		local held, lastX = nil, 0
+		local world, loadToken = nil, 0
+
+		-- Fareyle çevirirken sekmeler arası kaydırma başlamasın
+		grab.InputBegan:Connect(function(input)
+			if isPress(input) then
+				held, lastX = input, input.Position.X
+				task.defer(function()
+					if hub.swipe.Input == input and not hub.swipe.Active then
+						hub.swipe.Input = nil
+					end
+				end)
+			end
+		end)
+		track(UserInputService.InputChanged:Connect(function(input)
+			if held and (input == held or input.UserInputType == Enum.UserInputType.MouseMovement) then
+				local dx = input.Position.X - lastX
+				lastX = input.Position.X
+				angle += dx * 0.012
+				spin = math.clamp(dx * 0.5, -9, 9)
+			end
+		end))
+		track(UserInputService.InputEnded:Connect(function(input)
+			if input == held or input.UserInputType == Enum.UserInputType.MouseButton1 then
+				held = nil
+			end
+		end))
+		track(RunService.RenderStepped:Connect(function(dt)
+			if not ready or not page.Visible or not hub.holder.Visible then
+				return
+			end
+			if not held then
+				spin = spin + (0.45 - spin) * math.min(1, dt * 2)
+				angle += spin * dt
+			end
+			local eye = center + Vector3.new(math.sin(angle) * distance, distance * 0.07, -math.cos(angle) * distance)
+			camera.CFrame = CFrame.lookAt(eye, center)
+		end))
+
+		-- original = true: oyundaki karakter yerine kendi Roblox avatarın
+		local function createAvatar(original)
+			local char = not original and LocalPlayer.Character
+			local model, idleId
+			if char then
+				local old = char.Archivable
+				char.Archivable = true
+				model = char:Clone()
+				char.Archivable = old
+			end
+			if not model or not model:FindFirstChildWhichIsA("BasePart", true) then
+				model = Players:CreateHumanoidModelFromUserId(LocalPlayer.UserId)
+			end
+			local animate = model:FindFirstChild("Animate")
+			local idle = animate and animate:FindFirstChild("idle")
+			local anim = idle and idle:FindFirstChildOfClass("Animation")
+			idleId = anim and anim.AnimationId
+			local root = model:FindFirstChild("HumanoidRootPart")
+			for _, d in ipairs(model:GetDescendants()) do
+				if
+					d:IsA("LuaSourceContainer")
+					or d:IsA("Highlight")
+					or d:IsA("ForceField")
+					or d:IsA("Sound")
+					or d:IsA("BillboardGui")
+					or d:IsA("Tool")
+				then
+					d:Destroy()
+				elseif d:IsA("BasePart") then
+					d.Anchored = root == nil or d == root
+				end
+			end
+			local hum = model:FindFirstChildOfClass("Humanoid")
+			if hum then
+				hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+			end
+			return model, hum, idleId
+		end
+
+		local function load(original)
+			loadToken += 1
+			local token = loadToken
+			ready = false
+			fallback.Image = ""
+			if world then
+				world:Destroy()
+				world = nil
+			end
+			local ok, model, hum, idleId = pcall(createAvatar, original)
+			if loadToken ~= token then
+				if ok and model then
+					model:Destroy()
+				end
+				return
+			end
+			if ok and model then
+				ok = pcall(function()
+					world = new("WorldModel", { Parent = viewport })
+					model:PivotTo(CFrame.new(0, 0, 0))
+					model.Parent = world
+					local box, size = model:GetBoundingBox()
+					center = box.Position
+					distance = math.max(size.Y, size.X, 4) * 0.5 / math.tan(math.rad(15)) * 1.15
+				end)
+				ready = ok
+				pcall(function()
+					local animator = hum:FindFirstChildOfClass("Animator") or new("Animator", { Parent = hum })
+					local t = animator:LoadAnimation(new("Animation", { AnimationId = idleId }))
+					t.Looped = true
+					t:Play()
+				end)
+			end
+			if not ready then -- 3D olmadıysa düz avatar görseli
+				local okImg, img = pcall(function()
+					return Players:GetUserThumbnailAsync(LocalPlayer.UserId, Enum.ThumbnailType.AvatarThumbnail, Enum.ThumbnailSize.Size420x420)
+				end)
+				if okImg and loadToken == token then
+					fallback.Image = img
+				end
+			end
+		end
+
+		-- Sol üstte orijinal avatar butonu (Main'deki gibi)
+		local showingOriginal = false
+		local swap = new("TextButton", {
+			Parent = left,
+			Name = "OrijinalAvatar",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromOffset(26, 26),
+			Size = UDim2.fromOffset(36, 36),
+			BackgroundColor3 = WHITE,
+			BackgroundTransparency = 0.25,
+			AutoButtonColor = false,
+			Text = "",
+			ZIndex = 6,
+		}, { round(), glassEdge(0, 1.4) })
+		pressable(swap)
+		local logo = new("Frame", {
+			Parent = swap,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(16, 16),
+			Rotation = 15,
+			BackgroundColor3 = THEME.Text,
+			ZIndex = 7,
+		}, { corner(3) })
+		local hole = new("Frame", {
+			Parent = logo,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromOffset(5, 5),
+			BackgroundColor3 = WHITE,
+			ZIndex = 8,
+		})
+		swap.MouseButton1Click:Connect(function()
+			showingOriginal = not showingOriginal
+			tween(swap, 0.25, {
+				BackgroundColor3 = showingOriginal and THEME.Primary or WHITE,
+				BackgroundTransparency = showingOriginal and 0 or 0.25,
+			})
+			tween(logo, 0.25, { BackgroundColor3 = showingOriginal and WHITE or THEME.Text })
+			tween(hole, 0.25, { BackgroundColor3 = showingOriginal and THEME.Primary or WHITE })
+			tween(logo, 0.5, { Rotation = showingOriginal and 105 or 15 }, Enum.EasingStyle.Back)
+			hub.notify(
+				"Profilim",
+				showingOriginal and "Orijinal Roblox avatarın gösteriliyor." or "Oyundaki karakterin gösteriliyor."
+			)
+			spin = -2.2
+			task.spawn(load, showingOriginal)
+		end)
+
+		task.spawn(load, false)
+		-- Yeniden doğunca yeni karakter gösterilsin
+		track(LocalPlayer.CharacterAdded:Connect(function()
+			task.wait(1.5)
+			if not showingOriginal then
+				spin = -2.2
+				load(false)
+			end
+		end))
+
+		-- Sağ: isim + bilgiler
+		local right = new("Frame", {
+			Parent = profile,
+			Position = UDim2.fromOffset(226, 16),
+			Size = UDim2.new(1, -242, 1, -32),
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		})
+		label({
+			Parent = right,
+			Size = UDim2.new(1, 0, 0, 28),
+			Text = LocalPlayer.DisplayName,
+			TextSize = 24,
+			Font = THEME.FontBold,
+			ZIndex = 3,
+		})
+		label({
+			Parent = right,
+			Position = UDim2.fromOffset(0, 28),
+			Size = UDim2.new(1, 0, 0, 18),
+			Text = "@" .. LocalPlayer.Name,
+			TextSize = 14,
+			TextColor3 = THEME.SubText,
+			ZIndex = 3,
+		})
+		local chips = new("Frame", {
+			Parent = right,
+			Position = UDim2.fromOffset(0, 54),
+			Size = UDim2.new(1, 0, 0, 22),
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		}, { list(6, Enum.FillDirection.Horizontal) })
+		chip(chips, "ID " .. LocalPlayer.UserId, THEME.Primary, 1)
+		if LocalPlayer.MembershipType == Enum.MembershipType.Premium then
+			chip(chips, "Premium", THEME.Gold, 2)
+		else
+			chip(chips, "Standart", THEME.SubText, 2)
+		end
+
+		-- Bilgi kutucukları (2 sütun)
+		local grid = new("Frame", {
+			Parent = right,
+			Position = UDim2.fromOffset(0, 86),
+			Size = UDim2.new(1, 0, 0, 140),
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		}, {
+			new("UIGridLayout", {
+				CellSize = UDim2.new(0.5, -4, 0, 42),
+				CellPadding = UDim2.fromOffset(8, 7),
+				SortOrder = Enum.SortOrder.LayoutOrder,
+			}),
+		})
+		local STATS = {
+			{ "Hesap yaşı", function()
+				local days = LocalPlayer.AccountAge
+				return days >= 365 and string.format("%.1f yıl", days / 365) or days .. " gün"
+			end },
+			{ "Hesap açılışı", function()
+				return os.date("%d.%m.%Y", os.time() - LocalPlayer.AccountAge * 86400)
+			end },
+			{ "Can", function()
+				local hum = getHumanoid()
+				return hum and (math.floor(hum.Health + 0.5) .. " / " .. math.floor(hum.MaxHealth + 0.5)) or "-"
+			end },
+			{ "Hız", function()
+				local root = getRoot()
+				return root and (math.floor(root.AssemblyLinearVelocity.Magnitude + 0.5) .. " stud/sn") or "-"
+			end },
+			{ "Takım", function()
+				return LocalPlayer.Team and LocalPlayer.Team.Name or "Yok"
+			end },
+			{ "Elindeki eşya", function()
+				local char = LocalPlayer.Character
+				local tool = char and char:FindFirstChildOfClass("Tool")
+				return tool and tool.Name or "Boş"
+			end },
+		}
+		local values = {}
+		for i, st in ipairs(STATS) do
+			local box = new("Frame", {
+				Parent = grid,
+				LayoutOrder = i,
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = 0.45,
+				ZIndex = 3,
+			}, { corner(12), glassEdge(0.2, 1) })
+			label({
+				Parent = box,
+				Position = UDim2.fromOffset(10, 4),
+				Size = UDim2.new(1, -20, 0, 16),
+				Text = st[1],
+				TextSize = 12,
+				TextColor3 = THEME.SubText,
+				ZIndex = 4,
+			})
+			values[i] = label({
+				Parent = box,
+				Position = UDim2.fromOffset(10, 20),
+				Size = UDim2.new(1, -20, 0, 18),
+				Text = "-",
+				TextSize = 14,
+				Font = THEME.FontBold,
+				ZIndex = 4,
+			})
+		end
+		task.spawn(function()
+			while screenGui.Parent do
+				if page.Visible then
+					for i, st in ipairs(STATS) do
+						local ok, v = pcall(st[2])
+						values[i].Text = ok and tostring(v) or "-"
+					end
+				end
+				task.wait(0.3)
+			end
+		end)
+
+		-- Kopyalama butonları
+		local buttons = new("Frame", {
+			Parent = right,
+			AnchorPoint = Vector2.new(0, 1),
+			Position = UDim2.fromScale(0, 1),
+			Size = UDim2.new(1, 0, 0, 32),
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		}, { list(8, Enum.FillDirection.Horizontal) })
+		local function copyButton(text, order, value)
+			local b = hub.pillButton(buttons, text, "glass", 120, order)
+			b.MouseButton1Click:Connect(function()
+				if setclipboard then
+					setclipboard(value)
+					hub.notify("Profilim", text .. ": kopyalandı.", THEME.Green)
+				else
+					hub.notify("Profilim", "Bu executor kopyalamayı desteklemiyor.", THEME.Orange)
+				end
+			end)
+		end
+		copyButton("ID kopyala", 1, tostring(LocalPlayer.UserId))
+		copyButton("Profil linki", 2, "https://www.roblox.com/users/" .. LocalPlayer.UserId .. "/profile")
+	end
+
+	--------------------------------------------------------------------
+	-- PANEL HAKKINDA (kutucuklar)
+	--------------------------------------------------------------------
+	sectionHeader(page, "PANEL HAKKINDA", 4)
+	do
+		local grid = new("Frame", {
+			Parent = page,
+			LayoutOrder = 5,
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundTransparency = 1,
+		}, {
+			new("UIGridLayout", {
+				CellSize = UDim2.new(1 / 3, -7, 0, 64),
+				CellPadding = UDim2.fromOffset(10, 10),
+				SortOrder = Enum.SortOrder.LayoutOrder,
+			}),
+		})
+		local values = {}
+		local INFO = {
+			{ "Sürüm", UPDATES[1].Version },
+			{ "Oyun", "Yükleniyor..." },
+			{ "Sunucu", #Players:GetPlayers() .. " oyuncu" },
+			{ "Executor", getExecutorName() },
+			{ "Place ID", tostring(game.PlaceId) },
+			{ "Aç / Kapat", CONFIG.ToggleKey.Name },
+		}
+		for i, row in ipairs(INFO) do
+			local tile = new("Frame", {
+				Parent = grid,
+				LayoutOrder = i,
+				BackgroundColor3 = WHITE,
+				BackgroundTransparency = THEME.CardTransparency,
+				ZIndex = 2,
+			}, { corner(18), glassEdge(), hub.glassFill() })
+			label({
+				Parent = tile,
+				Position = UDim2.fromOffset(14, 11),
+				Size = UDim2.new(1, -28, 0, 16),
+				Text = row[1],
+				TextSize = 12,
+				TextColor3 = THEME.SubText,
+				ZIndex = 3,
+			})
+			values[row[1]] = label({
+				Parent = tile,
+				Position = UDim2.fromOffset(14, 29),
+				Size = UDim2.new(1, -28, 0, 22),
+				Text = row[2],
+				TextSize = 16,
+				Font = THEME.FontBold,
+				ZIndex = 3,
+			})
+		end
+
+		task.spawn(function()
+			local ok, info = pcall(function()
+				return MarketplaceService:GetProductInfo(game.PlaceId)
+			end)
+			values["Oyun"].Text = (ok and info and info.Name) or "Bilinmiyor"
+		end)
+		local function updateServerCount()
+			values["Sunucu"].Text = #Players:GetPlayers() .. " oyuncu"
+		end
+		track(Players.PlayerAdded:Connect(updateServerCount))
+		track(Players.PlayerRemoving:Connect(function()
+			task.defer(updateServerCount) -- ayrılan oyuncu listeden bu an sonra düşer
+		end))
+	end
+
+	--------------------------------------------------------------------
+	-- GÜNCELLEMELER
+	--------------------------------------------------------------------
+	sectionHeader(page, "GÜNCELLEMELER", 6)
+	for i, upd in ipairs(UPDATES) do
+		if i > 4 then
+			break
+		end
+		local u = card(page, nil, 6 + i)
+		padding(14, 14, 16, 16).Parent = u
+		list(6).Parent = u
+
+		local top = new("Frame", {
+			Parent = u,
+			LayoutOrder = 0,
+			Size = UDim2.new(1, 0, 0, 22),
+			BackgroundTransparency = 1,
+			ZIndex = 3,
+		})
+		chip(top, upd.Version, i == 1 and THEME.Green or THEME.Primary)
+		label({
+			Parent = top,
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.fromScale(1, 0),
+			Size = UDim2.new(0.5, 0, 1, 0),
+			Text = upd.Date,
+			TextSize = 13,
+			TextColor3 = THEME.SubText,
+			TextXAlignment = Enum.TextXAlignment.Right,
+			ZIndex = 3,
+		})
+		for n, note in ipairs(upd.Notes) do
+			label({
+				Parent = u,
+				LayoutOrder = n,
+				Size = UDim2.new(1, 0, 0, 0),
+				AutomaticSize = Enum.AutomaticSize.Y,
+				Text = "•  " .. note,
+				TextSize = 14,
+				TextColor3 = Color3.fromRGB(60, 60, 66),
+				TextWrapped = true,
+				TextTruncate = Enum.TextTruncate.None,
+				ZIndex = 3,
+			})
+		end
+	end
+end
