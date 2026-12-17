@@ -191,17 +191,16 @@ return function(hub, page)
 	--------------------------------------------------------------------
 	local Z = 1
 	local SIDE_W, GAP = 320, 14
-	local OPEN_POS = UDim2.new(1, GAP, 0, 0)
-	local HIDDEN_POS = UDim2.new(1, -SIDE_W - 20, 0, 0) -- panelin arkasında
+	local WIN_W, WIN_H = hub.WIN_W, hub.WIN_H
 	local sheet = new("Frame", {
 		Parent = hub.holder,
 		Name = "AyarPaneli",
-		Position = HIDDEN_POS,
-		Size = UDim2.new(0, SIDE_W, 1, 0),
+		AnchorPoint = Vector2.new(0.5, 0.5), -- çark butonundan büyüyüp ona geri küçülür
+		Size = UDim2.fromOffset(SIDE_W, WIN_H),
 		BackgroundColor3 = WHITE,
 		BackgroundTransparency = THEME.GlassTransparency,
 		Visible = false,
-		ZIndex = 0, -- panelin arkasından kayarak çıkar
+		ZIndex = 5, -- büyürken panelin üstünden geçer
 	}, {
 		corner(28),
 		glassEdge(0, 1.6),
@@ -214,6 +213,13 @@ return function(hub, page)
 			}),
 		}),
 	})
+
+	local sheetScale = new("UIScale", { Parent = sheet })
+	-- 0 = çarkın içinde, 1 = panelin sağında açık (yay biraz taşar, canlı durur)
+	local grow = hub.newSpring(190, 19, 0)
+	local gearOf = {} -- [grup] = çark butonu
+	local spinGear = {} -- [grup] = çarkı döndüren fonksiyon
+	local fromGroup = nil -- küçülürken hangi çarka döneceği
 
 	local sheetTitle = label({
 		Parent = sheet,
@@ -640,11 +646,13 @@ return function(hub, page)
 	end
 
 	local openGroup = nil
-	local closeToken = 0
 
 	local function closeSettings(instant)
 		if not openGroup then
 			return
+		end
+		if spinGear[openGroup] then
+			spinGear[openGroup](-1)
 		end
 		openGroup = nil
 		if capture then
@@ -653,20 +661,11 @@ return function(hub, page)
 		end
 		sliding = nil
 		table.clear(live)
-		closeToken += 1
-		local token = closeToken
+		grow.Goal = 0
 		if instant then
+			grow.X, grow.V = 0, 0
 			sheet.Visible = false
-			sheet.Position = HIDDEN_POS
-			return
 		end
-		-- Panelin arkasına geri kayar
-		tween(sheet, 0.35, { Position = HIDDEN_POS }, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
-		task.delay(0.36, function()
-			if closeToken == token then
-				sheet.Visible = false
-			end
-		end)
 	end
 
 	local function openSettings(group)
@@ -684,7 +683,10 @@ return function(hub, page)
 			table.clear(live)
 		end
 		openGroup = group
-		closeToken += 1
+		fromGroup = group
+		if spinGear[group] then
+			spinGear[group](1)
+		end
 		local layout = LAYOUT[group]
 		local s = settings[group]
 		sheetTitle.Text = layout.Title
@@ -699,16 +701,11 @@ return function(hub, page)
 		scroll.CanvasPosition = Vector2.zero
 
 		sheet.Visible = true
+		grow.Goal = 1
 		if wasOpen then
-			-- Diğer ayardan geçiş: hafifçe sağa itilip yerine oturur
-			sheet.Position = UDim2.new(1, GAP + 24, 0, 0)
-			tween(sheet, 0.45, { Position = OPEN_POS }, Enum.EasingStyle.Back)
-		else
-			sheet.Position = HIDDEN_POS
-			tween(sheet, 0.55, { Position = OPEN_POS }, Enum.EasingStyle.Back)
+			grow.V = grow.V - 4 -- diğer ayardan geçiş: hafifçe nefes alır
 		end
 	end
-
 	doneBtn.MouseButton1Click:Connect(function()
 		closeSettings()
 	end)
@@ -758,7 +755,35 @@ return function(hub, page)
 			sliding = nil
 		end
 	end))
-	track(game:GetService("RunService").RenderStepped:Connect(function()
+	-- Çarkın merkezi, panelin kendi ölçeğinde (ekran küçültmesi hesaba katılır)
+	local function gearCenter()
+		local g = fromGroup and gearOf[fromGroup]
+		if not g then
+			return Vector2.new(WIN_W, WIN_H / 2)
+		end
+		local scale = math.max(hub.viewportScale.Scale, 0.01)
+		return (g.AbsolutePosition + g.AbsoluteSize / 2 - hub.holder.AbsolutePosition) / scale
+	end
+
+	track(game:GetService("RunService").RenderStepped:Connect(function(dt)
+		if sheet.Visible then
+			hub.stepSpring(grow, math.min(dt, 1 / 30))
+			local p = grow.X
+			if grow.Goal == 0 and p < 0.03 and math.abs(grow.V) < 1 then
+				sheet.Visible = false
+			end
+			-- Panel sürüklenirken esner: ayar paneli sağ kenarı takip eder, içine girmez
+			local jelly = hub.jelly
+			local edge = WIN_W + jelly.X.X + jelly.W.X / 2
+			local openPos = Vector2.new(edge + GAP + SIDE_W / 2, WIN_H / 2)
+			local from = gearCenter()
+			local pos = from + (openPos - from) * p
+			sheet.Position = UDim2.fromOffset(pos.X, pos.Y)
+			sheetScale.Scale = math.max(0.04, math.min(p, 1.06))
+			-- Küçükken neredeyse şeffaf, açıldıkça cam olur
+			local a = math.clamp(p * 1.6, 0, 1)
+			sheet.BackgroundTransparency = 1 - (1 - THEME.GlassTransparency) * a
+		end
 		if openGroup and not page.Visible then
 			closeSettings() -- başka sekmeye geçildi
 		end
@@ -799,7 +824,7 @@ return function(hub, page)
 				Position = UDim2.new(0, 29, 1, -28),
 				Size = UDim2.fromOffset(42, 40),
 				BackgroundColor3 = WHITE,
-				BackgroundTransparency = 0.3,
+				BackgroundTransparency = 0,
 				AutoButtonColor = false,
 				Text = "",
 				ZIndex = 3,
@@ -842,10 +867,13 @@ return function(hub, page)
 				BackgroundColor3 = WHITE,
 				ZIndex = 6,
 			}, { round() })
-			local turns = 0			gear.MouseButton1Click:Connect(function()
-				-- basınca çark döner
-				turns += 1
+			local turns = 0
+			gearOf[data.Settings] = gear
+			spinGear[data.Settings] = function(dir) -- açılırken ileri, kapanırken geri döner
+				turns += dir
 				tween(icon, 0.6, { Rotation = turns * 180 }, Enum.EasingStyle.Back)
+			end
+			gear.MouseButton1Click:Connect(function()
 				openSettings(data.Settings)
 			end)
 		end
