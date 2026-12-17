@@ -111,6 +111,7 @@ local LAYOUT = {
 	Invisible = {
 		Title = "Görünmezlik Ayarları",
 		{ "key", "Key", "Görünmezlik Tuşu", "Bu tuşla görünmezlik açılıp kapanır." },
+		{ "stop", "Görünmezlik", "Scripti Kapat", "Görünmezliği ve ekrandaki butonu tamamen kapatır." },
 	},
 }
 
@@ -437,6 +438,55 @@ return function(hub, page)
 					b.Text = keyName(s[item[2]])
 				end,
 			}
+		end)
+	end
+
+	-- Çalışan scripti kapatır (script kendini EnesHubStop["kart adı"] ile kaydeder)
+	function builders.stop(s, item, order)
+		local f = row(order, 70, item[3], item[4])
+		local b = new("TextButton", {
+			Parent = f,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(1, -66, 0.5, 0),
+			Size = UDim2.fromOffset(100, 32),
+			BackgroundColor3 = THEME.Primary,
+			AutoButtonColor = false,
+			Text = "Kapat",
+			TextColor3 = WHITE,
+			TextSize = 13,
+			Font = THEME.FontBold,
+			ZIndex = Z + 3,
+		}, { round() })
+		pressable(b)
+		local running = nil
+		local function paint()
+			local now = env.EnesHubStop and env.EnesHubStop[item[2]] ~= nil
+			if now ~= running then
+				running = now
+				b.Text = now and "Kapat" or "Kapalı"
+				tween(b, 0.2, {
+					BackgroundColor3 = now and THEME.Primary or WHITE,
+					BackgroundTransparency = now and 0 or 0.3,
+					TextColor3 = now and WHITE or THEME.SubText,
+				})
+			end
+		end
+		paint()
+		table.insert(live, paint) -- script açılınca / kapanınca buton da değişsin
+		b.MouseButton1Click:Connect(function()
+			local stop = env.EnesHubStop and env.EnesHubStop[item[2]]
+			if not stop then
+				hub.notify(item[2], "Script zaten kapalı.", THEME.Orange)
+				return
+			end
+			local ok, err = pcall(stop)
+			env.EnesHubStop[item[2]] = nil
+			if ok then
+				hub.notify(item[2], "Script kapatıldı. Execute ile tekrar açabilirsin.", THEME.Green)
+			else
+				hub.notify(item[2], "Kapatılamadı: " .. tostring(err), THEME.Red)
+			end
+			paint()
 		end)
 	end
 
